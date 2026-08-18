@@ -1,0 +1,44 @@
+---
+import { cities } from "../data/site";
+---
+
+<section id="city-matrix" class="border-b border-line/80 bg-surface">
+  <div class="section-shell">
+    <div class="reveal max-w-3xl">
+      <p class="section-kicker">Decide in one glance</p>
+      <h2 class="section-title">Which food city fits your trip?</h2>
+      <p class="section-copy">
+        Match a city to your flavor, budget and pace. Each of these six is worth a dedicated stop
+        for its food alone.
+      </p>
+    </div>
+
+    <div class="reveal mt-10 overflow-x-auto rounded-lg border border-line bg-white">
+      <table class="w-full min-w-[640px] border-collapse text-sm">
+        <thead>
+          <tr class="border-b border-line bg-surface-alt/70 text-left">
+            <th class="px-5 py-4 font-display text-base font-semibold text-ink">City</th>
+            <th class="px-4 py-4 font-semibold text-ink-muted">Best for</th>
+            <th class="px-4 py-4 font-semibold text-ink-muted">Must-try</th>
+            <th class="px-4 py-4 font-semibold text-ink-muted">Food budget / day</th>
+            <th class="px-4 py-4 font-semibold text-ink-muted">Days</th>
+          </tr>
+        </thead>
+        <tbody>
+          {cities.map((city) => (
+            <tr class="border-b border-line/70 last:border-0">
+              <td class="px-5 py-4">
+                <p class="font-display font-semibold text-forest">{city.english}</p>
+                <p class="text-xs text-ink-muted">{city.name}</p>
+              </td>
+              <td class="px-4 py-4 text-ink-muted">{city.bestFor}</td>
+              <td class="px-4 py-4 text-ink-muted">{city.signature}</td>
+              <td class="px-4 py-4 font-semibold text-ink">{city.budget}</td>
+              <td class="px-4 py-4 font-semibold text-ink">{city.days}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

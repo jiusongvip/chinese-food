@@ -1,0 +1,252 @@
+---
+import { ChevronDown, Flame, Leaf, Search, SlidersHorizontal } from "lucide-astro";
+import { dishes } from "../data/site";
+
+const spiceLabel = {
+  mild: "Mild",
+  medium: "Medium",
+  hot: "Hot",
+};
+---
+
+<section id="dishes" class="border-b border-line/80 bg-surface">
+  <div class="section-shell">
+    <div class="reveal flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-3xl">
+        <p class="section-kicker">What to eat first</p>
+        <h2 class="section-title">Start with these traveler-proof Chinese dishes.</h2>
+        <p class="section-copy">
+          The list is organized by flavor and dietary need. Filter for heat or ingredients before you land.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 text-sm font-medium text-ink-muted">
+        <SlidersHorizontal class="h-4 w-4" stroke-width="1.8" />
+        Filter the dish list
+      </div>
+    </div>
+
+    <div class="reveal mt-8 flex flex-wrap gap-2" id="dish-filters">
+      <button class="filter-button rounded-lg border border-forest/15 bg-white px-3 py-2 text-sm font-semibold text-forest transition hover:border-forest/35" data-filter="all">
+        All dishes
+      </button>
+      <button class="filter-button rounded-lg border border-forest/15 bg-white px-3 py-2 text-sm font-semibold text-forest transition hover:border-forest/35" data-filter="mild">
+        Mild
+      </button>
+      <button class="filter-button rounded-lg border border-forest/15 bg-white px-3 py-2 text-sm font-semibold text-forest transition hover:border-forest/35" data-filter="medium">
+        Medium
+      </button>
+      <button class="filter-button rounded-lg border border-forest/15 bg-white px-3 py-2 text-sm font-semibold text-forest transition hover:border-forest/35" data-filter="hot">
+        Hot
+      </button>
+      <button class="filter-button rounded-lg border border-forest/15 bg-white px-3 py-2 text-sm font-semibold text-forest transition hover:border-forest/35" data-filter="vegetarian">
+        Vegetarian
+      </button>
+      <button class="filter-button rounded-lg border border-forest/15 bg-white px-3 py-2 text-sm font-semibold text-forest transition hover:border-forest/35" data-filter="halal">
+        Halal
+      </button>
+      <button class="filter-button rounded-lg border border-forest/15 bg-white px-3 py-2 text-sm font-semibold text-forest transition hover:border-forest/35" data-filter="gluten-free">
+        Gluten-free
+      </button>
+    </div>
+
+    <div id="city-filter-banner" class="mt-6 hidden items-center justify-between gap-3 rounded-lg border border-forest/20 bg-accent-light px-4 py-3 text-sm">
+      <p class="font-semibold text-forest">Showing dishes from <span id="city-filter-name"></span></p>
+      <button id="city-filter-clear" type="button" class="font-semibold text-accent-dark underline">Clear filter</button>
+    </div>
+
+    <div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3" id="dish-grid">
+      {dishes.map((dish) => (
+        <article
+          class="dish-card reveal overflow-hidden rounded-lg border border-line bg-white"
+          data-spice={dish.spice}
+          data-diet={dish.diet.join(",")}
+          data-city={dish.city}
+        >
+          <div class="relative aspect-[4/3] overflow-hidden bg-surface-alt">
+            <img
+              src={dish.image}
+              alt={`${dish.english}, ${dish.name}`}
+              class="h-full w-full object-cover transition duration-500 hover:scale-[1.03]"
+              width="800"
+              height="600"
+              loading="lazy"
+            />
+            <span class="absolute left-3 top-3 rounded-lg bg-white/90 px-2.5 py-1 text-xs font-semibold text-forest">
+              {dish.city}
+            </span>
+          </div>
+          <div class="p-5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-display text-xl font-semibold text-ink">{dish.english}</h3>
+                <p class="mt-1 text-sm text-ink-muted">{dish.name} / {dish.pinyin}</p>
+              </div>
+              <div class="flex items-center gap-1 rounded-lg bg-accent-light px-2 py-1 text-xs font-semibold text-accent-dark">
+                <Flame class="h-3.5 w-3.5" stroke-width="1.8" />
+                {spiceLabel[dish.spice]}
+              </div>
+            </div>
+            <p class="mt-4 min-h-16 text-sm leading-relaxed text-ink-muted">{dish.description}</p>
+            <div class="mt-5 flex items-center justify-between border-t border-line pt-4 text-sm">
+              <span class="font-semibold text-forest">{dish.price}</span>
+              <span class="flex items-center gap-1.5 text-ink-soft">
+                <Leaf class="h-4 w-4" stroke-width="1.8" />
+                {dish.diet.includes("vegetarian") ? "Vegetarian option" : "Check local version"}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              class="dish-toggle mt-4 flex w-full items-center justify-between rounded-lg bg-surface-alt px-3 py-2 text-sm font-semibold text-forest transition hover:bg-surface-deep"
+              aria-expanded="false"
+            >
+              How to eat it
+              <ChevronDown class="dish-chevron h-4 w-4 transition" stroke-width="1.8" />
+            </button>
+            <div class="dish-detail mt-3 hidden rounded-lg border border-line bg-surface-alt/60 p-4">
+              <p class="text-sm leading-relaxed text-ink-muted">{dish.howToEat}</p>
+              <div class="mt-3 border-t border-line pt-3">
+                <p class="text-xs font-semibold uppercase tracking-[0.12em] text-accent">Order it</p>
+                <p class="mt-1 font-display text-lg font-semibold text-forest">{dish.orderPhrase}</p>
+                <p class="text-sm italic text-ink-muted">{dish.orderPinyin}</p>
+              </div>
+              <div class="mt-3 border-t border-line pt-3">
+                <p class="text-xs font-semibold uppercase tracking-[0.12em] text-accent">Avoid this</p>
+                <p class="mt-1 text-sm leading-relaxed text-ink-muted">{dish.mistake}</p>
+              </div>
+              <div class="mt-3 border-t border-line pt-3">
+                <p class="text-xs font-semibold uppercase tracking-[0.12em] text-accent">Where to try</p>
+                <p class="mt-1 text-sm leading-relaxed text-ink-muted">{dish.where}</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="reveal mt-5 hidden rounded-lg border border-line bg-white/70 px-4 py-4 text-sm text-ink-muted">
+      <div class="flex items-start gap-3">
+        <Search class="mt-0.5 h-4 w-4 shrink-0 text-accent" stroke-width="1.8" />
+        <p>No dishes match this filter. Try another heat or dietary choice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const filterButtons = document.querySelectorAll("#dish-filters .filter-button");
+  const dishCards = document.querySelectorAll("#dish-grid .dish-card");
+  const emptyMessage = document.querySelector("#dishes .reveal.mt-5");
+  let cityFilter = "";
+
+  function clearCityFilter() {
+    cityFilter = "";
+    const banner = document.getElementById("city-filter-banner");
+    if (banner) {
+      banner.classList.add("hidden");
+      banner.classList.remove("flex");
+    }
+  }
+
+  function applyFilter(filter) {
+    clearCityFilter();
+    let visibleCount = 0;
+
+    dishCards.forEach((card) => {
+      const element = card;
+      const spice = element.dataset.spice ?? "";
+      const diet = element.dataset.diet ?? "";
+      const matches =
+        filter === "all" ||
+        spice === filter ||
+        (filter === "vegetarian" && diet.includes("vegetarian")) ||
+        (filter === "halal" && diet.includes("halal")) ||
+        (filter === "gluten-free" && diet.includes("gluten-free"));
+
+      element.classList.toggle("hidden", !matches);
+      if (matches) visibleCount += 1;
+    });
+
+    if (emptyMessage) {
+      emptyMessage.classList.toggle("hidden", visibleCount > 0);
+    }
+  }
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      filterButtons.forEach((item) => {
+        item.classList.remove("bg-forest", "text-white");
+        item.classList.add("bg-white", "text-forest");
+      });
+
+      button.classList.remove("bg-white", "text-forest");
+      button.classList.add("bg-forest", "text-white");
+      applyFilter(button.getAttribute("data-filter") ?? "all");
+    });
+  });
+
+  // City filter, triggered from the city cards.
+  window.filterDishesByCity = (cityName) => {
+    cityFilter = cityName;
+    const banner = document.getElementById("city-filter-banner");
+    const nameEl = document.getElementById("city-filter-name");
+
+    filterButtons.forEach((item) => {
+      item.classList.remove("bg-forest", "text-white");
+      item.classList.add("bg-white", "text-forest");
+    });
+
+    dishCards.forEach((card) => {
+      const element = card;
+      element.classList.toggle("hidden", element.dataset.city !== cityName);
+    });
+
+    if (banner && nameEl) {
+      banner.classList.remove("hidden");
+      banner.classList.add("flex");
+      nameEl.textContent = cityName;
+    }
+    if (emptyMessage) {
+      emptyMessage.classList.add("hidden");
+    }
+  };
+
+  document.getElementById("city-filter-clear")?.addEventListener("click", () => {
+    applyFilter("all");
+  });
+
+  // Dietary quick-entry, triggered from the seasonal/safety section.
+  window.applyDishFilter = (filter) => {
+    const target = Array.from(filterButtons).find(
+      (item) => item.getAttribute("data-filter") === filter,
+    );
+
+    if (target) {
+      target.click();
+    } else {
+      applyFilter(filter);
+    }
+  };
+
+  const toggles = document.querySelectorAll(".dish-toggle");
+  const detailPanels = document.querySelectorAll(".dish-detail");
+
+  toggles.forEach((toggle) => {
+    toggle.addEventListener("click", () => {
+      const panel = toggle.nextElementSibling;
+      const willOpen = panel ? panel.classList.contains("hidden") : false;
+
+      detailPanels.forEach((item) => item.classList.add("hidden"));
+      toggles.forEach((item) => {
+        item.setAttribute("aria-expanded", "false");
+        item.querySelector(".dish-chevron")?.classList.remove("rotate-180");
+      });
+
+      if (willOpen && panel) {
+        panel.classList.remove("hidden");
+        toggle.setAttribute("aria-expanded", "true");
+        toggle.querySelector(".dish-chevron")?.classList.add("rotate-180");
+      }
+    });
+  });
+</script>

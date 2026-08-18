@@ -1,0 +1,253 @@
+{
+  "summary": {
+    "health_score": 71,
+    "business_type": "内容资讯站 + 互动工具站（旅游美食指南，单页 Astro SSG）",
+    "audit_scope": "上线前本地源码 + dist 构建产物审计（域名 chinesefoodtravelguide.com 尚未解析上线）",
+    "top_findings": [
+      "单页架构：全部内容仅 1 个 URL，无法用独立落地页吃城市/菜品/菜系长尾词",
+      "canonical 与 sitemap 的根路径尾斜杠不一致（canonical 带 /，sitemap 不带 /）",
+      "FAQPage 结构化数据 20 问，但页面可见 FAQ 仅 15 问，存在 schema 与内容不一致风险",
+      "public/images 残留 *.webp.tmp / hero-test.webp 临时文件被打包进 dist 一并部署",
+      "E-E-A-T 偏弱：作者为匿名 Organization，无署名作者/关于页/外部权威引用"
+    ],
+    "quick_wins": [
+      "删除 public/images 下所有 .tmp 与 hero-test.webp 残留文件",
+      "统一 canonical 与 sitemap 根路径斜杠（建议统一为 https://chinesefoodtravelguide.com/）",
+      "让 FAQPage schema 与页面可见 FAQ 保持一一对应（15 问）",
+      "为 Organization schema 增加规范 logo，并为 Article 补 url 字段",
+      "新增 public/llms.txt 提升 AI 搜索可引用性"
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 70,
+      "what_works": [
+        "robots.txt 正确引用 sitemap-index.xml，Allow / 全开放",
+        "sitemap 正常生成（sitemap-index.xml -> sitemap-0.xml）",
+        "lang=en、viewport、theme-color、favicon 齐全",
+        "canonical、og:*、twitter:* 均输出，og:image 为绝对 URL"
+      ],
+      "findings": [
+        {
+          "title": "canonical 与 sitemap 根路径尾斜杠不一致",
+          "severity": "Medium",
+          "description": "BaseLayout.astro 硬编码 canonical=https://chinesefoodtravelguide.com/（带尾斜杠），但 astro.config.mjs 设置 trailingSlash:'never'，导致 sitemap-0.xml 输出 https://chinesefoodtravelguide.com（不带斜杠）。两者不一致。",
+          "recommendation": "统一两者（已改为无斜杠）。勿在 public/_redirects 添加尾斜杠规则，会与 Astro 内置重定向冲突导致循环。"
+        },
+        {
+          "title": "尾斜杠处理（已修复）",
+          "severity": "Medium",
+          "description": "项目使用 trailingSlash:'never'，由 Astro 内置机制自动处理尾斜杠重定向，禁止在 public/_redirects 添加额外尾斜杠规则（会冲突导致循环）。",
+          "recommendation": "统一 canonical 为无斜杠即可（已完成），不新建 _redirects。"
+        },
+        {
+          "title": "残留临时文件被打包进 dist",
+          "severity": "Low",
+          "description": "public/images 存在 hero.webp.tmp、hero-test.webp、以及 dishes 下 6 个 .webp.tmp 残留文件，均被复制进 dist 一并部署，造成无用字节。",
+          "recommendation": "删除所有 .tmp 与 hero-test.webp，确保部署产物干净。"
+        }
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "score": 76,
+      "what_works": [
+        "内容非薄内容：12 道菜、6 城、8 菜系、11 句点餐短语，均有价格/吃法/避坑/地点",
+        "用户意图覆盖强：规划者 + 现场者双入口、决策树、行程模板、季节性推荐",
+        "竞品对比模块（Comparison）强化差异化定位",
+        "FAQ 答案具体可执行，非空话"
+      ],
+      "findings": [
+        {
+          "title": "E-E-A-T 偏弱：匿名作者与无署名编辑",
+          "severity": "Medium",
+          "description": "Article schema 作者为 Organization，页面仅出现 'Edited by the Chinese Food Guide travel team'，无具体作者姓名、头衔、照片，也无独立 /about/ 页或外部权威来源引用。对旅游美食类 YMYL-adjacent 内容，信任信号不足。",
+          "recommendation": "增加署名作者（Person schema + 页面作者卡片 + 简短资质说明），补充引用/数据来源，或至少强化 WhyTrust 区块的真实编辑身份。"
+        },
+        {
+          "title": "全部内容压缩在单页，长尾词承载受限",
+          "severity": "High",
+          "description": "建站框架.md 规划了 /food-cities/beijing/、/dishes/xiaolongbao/ 等多页结构，但当前仅 index.astro 一页，所有城市/菜品/菜系内容靠锚点承载，sitemap 仅 1 个 URL。无法为 'what to eat in beijing'、'sichuan cuisine guide' 等长尾词建立独立可排名 URL。",
+          "recommendation": "按数据文件 site.ts 已有结构，将 dishes/cities/cuisines 拆分为独立详情页（程序化生成），首页保留聚合入口。若坚持单页，则需明确接受长尾排名上限。"
+        }
+      ]
+    },
+    {
+      "name": "On-Page SEO",
+      "score": 72,
+      "what_works": [
+        "Title 53 字符，含核心词 + 年份，符合规范",
+        "Meta description ~160 字符，行动导向",
+        "单 H1，H2/H3 层级清晰（section H2 + 卡片 H3）",
+        "所有 img 均含 alt 属性"
+      ],
+      "findings": [
+        {
+          "title": "内链全部为 # 锚点，无独立 URL 内链",
+          "severity": "Medium",
+          "description": "Nav/Footer/Hero 的导航均指向 #cuisines、#dishes、#cities 等锚点，站内不存在可传递权重的 URL 级内链网络。",
+          "recommendation": "若拆分多页，需重建 URL 级内链矩阵（首页 -> 城市页 -> 菜品页）。"
+        },
+        {
+          "title": "缺少 og:site_name 与 og:locale",
+          "severity": "Low",
+          "description": "Open Graph 元数据缺少 site_name 和 locale 字段。",
+          "recommendation": "在 BaseLayout 补 og:site_name 与 og:locale=en_US。"
+        }
+      ]
+    },
+    {
+      "name": "Schema / Structured Data",
+      "score": 66,
+      "what_works": [
+        "JSON-LD @graph 结构丰富：Article/FAQPage/ItemList/City/HowTo/WebSite/Organization",
+        "datePublished/dateModified 已声明，Article 含 headline/description/image",
+        "HowTo 步骤内容与页面实际内容一致"
+      ],
+      "findings": [
+        {
+          "title": "FAQPage schema(20问) 与页面可见 FAQ(15问) 不一致",
+          "severity": "High",
+          "description": "index.astro 中 schema 的 faqs 数组含 20 个问答，而 Faq.astro 组件仅渲染 15 个。5 个问答（xiaolongbao、Sichuan vs Hunan、healthy、halal、Beijing）只存在于 schema、不可见于页面，违反 Google 结构化数据规范，可能被判定为欺诈性 FAQ 标记。",
+          "recommendation": "让 schema 与可见 FAQ 严格一一对应：要么补齐页面 20 问，要么将 schema 收敛为页面可见的 15 问。"
+        },
+        {
+          "title": "SpeakableSpecification 用词不当",
+          "severity": "Low",
+          "description": "SpeakableSpecification 指向 #phrases，但该类型为新闻内容专用，旅游指南页不适用，可能被忽略或误判。",
+          "recommendation": "移除 SpeakableSpecification，或改为指向真正的可朗读正文。"
+        },
+        {
+          "title": "Organization logo 指向 194 字节 favicon.svg",
+          "severity": "Low",
+          "description": "Organization.logo 指向 /favicon.svg（极小 SVG），非规范 logo 图。",
+          "recommendation": "提供 112x112 以上的 PNG/WebP logo 作为 Organization.logo。"
+        },
+        {
+          "title": "ItemList 缺 url 字段",
+          "severity": "Low",
+          "description": "ItemList 的 ListItem 仅含 name，缺少指向菜品详情的 url。",
+          "recommendation": "若拆分菜品详情页，为每个 ListItem 补 url。"
+        }
+      ]
+    },
+    {
+      "name": "Performance (CWV)",
+      "score": 74,
+      "what_works": [
+        "图片全 WebP/SVG，宽高属性齐全，无 CLS 风险",
+        "非首屏菜品/城市图均 loading=lazy",
+        "字体自托管（@fontsource），无第三方字体请求",
+        "Hero 图 fetchpriority=high，LCP 优先加载",
+        "无第三方追踪脚本，静态产物纯净"
+      ],
+      "findings": [
+        {
+          "title": "Hero.webp 288KB，LCP 元素可进一步压缩",
+          "severity": "Low",
+          "description": "首屏 hero.webp 为 288KB（1200px），而 hero-test.webp 仅 212KB，说明仍有压缩空间。",
+          "recommendation": "将 hero.webp 压至 ~200KB 以下（质量 70-75），或直接采用 hero-test.webp 作为正式图。"
+        },
+        {
+          "title": "字体加载多子集，轻微冗余",
+          "severity": "Low",
+          "description": "source-sans-3 打包了 cyrillic/greek/vietnamese 等 7 个子集 woff2，页面仅用 latin。",
+          "recommendation": "可选：仅保留 latin/latin-ext 子集，减少字体字节（浏览器 unicode-range 会按需加载，影响有限）。"
+        }
+      ]
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 60,
+      "what_works": [
+        "标题层级清晰，FAQ 结构化，利于 AI 引用",
+        "价格/地点/吃法以明确字段呈现，可被段落级引用",
+        "HowTo 与 FAQ schema 便于生成式引擎抽取"
+      ],
+      "findings": [
+        {
+          "title": "缺少 llms.txt / llms-full.txt",
+          "severity": "Medium",
+          "description": "无 llms.txt 帮助 LLM 爬虫快速理解站点结构，影响 AI Overviews/ChatGPT 检索的友好度。",
+          "recommendation": "新增 public/llms.txt（站点简介 + 内容分区说明 + 关键事实块）。"
+        },
+        {
+          "title": "权威信号不足，影响 AI 引用可信度",
+          "severity": "Medium",
+          "description": "缺少可验证的作者身份、更新日期（仅 schema 内有 dateModified）、数据来源说明，LLM 引用时缺少 trust 锚点。",
+          "recommendation": "在 WhyTrust 区块增加具名作者、'最后更新日期'可见文本、数据来源引用。"
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "score": 78,
+      "what_works": [
+        "全部图片有 alt 文本，语义准确（含中英文）",
+        "WebP 格式 + 明确 width/height，无布局偏移",
+        "城市图 36-66KB，菜品图多数 <180KB，体积控制良好"
+      ],
+      "findings": [
+        {
+          "title": "hotpot.svg 与其他菜品图格式不一致",
+          "severity": "Low",
+          "description": "12 道菜中仅 hotpot 用 SVG，其余为 WebP，视觉/加载行为不一致。",
+          "recommendation": "统一为 WebP，或保留 SVG（体积最小，可接受）。"
+        },
+        {
+          "title": "残留 .tmp 文件混入图片目录",
+          "severity": "Low",
+          "description": "dishes 目录存在 6 个 .webp.tmp，以及 hero.webp.tmp、hero-test.webp。",
+          "recommendation": "清理临时文件，避免污染部署产物。"
+        }
+      ]
+    }
+  ],
+  "action_plan": {
+    "phases": [
+      {
+        "name": "Phase 1: Critical Fixes",
+        "timeframe": "Week 1",
+        "items": [
+          "统一 canonical 与 sitemap 根路径尾斜杠",
+          "新增 public/_redirects 处理尾斜杠归一",
+          "FAQPage schema 与可见 FAQ 对齐（20问 -> 15问或补齐）",
+          "清理 public/images 所有 .tmp 与 hero-test.webp"
+        ]
+      },
+      {
+        "name": "Phase 2: High-Impact Improvements",
+        "timeframe": "Weeks 2-3",
+        "items": [
+          "决策：是否将 dishes/cities/cuisines 拆分为独立 URL（强烈建议）",
+          "若拆分：程序化生成城市页/菜品页/菜系页 + 重建内链矩阵 + 每页 BreadcrumbList",
+          "补 og:site_name、og:locale，Article 补 url 字段"
+        ]
+      },
+      {
+        "name": "Phase 3: Content & Authority",
+        "timeframe": "Month 2",
+        "items": [
+          "增加具名作者与作者卡片，强化 E-E-A-T",
+          "WhyTrust 增加可见的'最后更新日期'与数据来源",
+          "Organization schema 换规范 logo",
+          "移除 SpeakableSpecification"
+        ]
+      },
+      {
+        "name": "Phase 4: Monitoring & Iteration",
+        "timeframe": "Ongoing",
+        "items": [
+          "新增 public/llms.txt",
+          "上线后提交 Search Console + sitemap，监控索引与 CWV 现场数据",
+          "定期刷新价格/季节内容，保持 dateModified 更新"
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "findings_dir": "findings/",
+    "screenshots_dir": "screenshots/"
+  }
+}

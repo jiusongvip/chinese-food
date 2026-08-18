@@ -1,0 +1,38 @@
+---
+import { cuisines } from "../data/site";
+---
+
+<section id="cuisines" class="border-b border-line/80 bg-white/45">
+  <div class="section-shell">
+    <div class="reveal">
+      <p class="section-kicker">Eight regional cuisines</p>
+      <h2 class="section-title">Chinese food is not one cuisine. It is eight cooking worlds.</h2>
+      <p class="section-copy">
+        Know the flavor map before you order. Each region has its own ingredients, heat level and best city to try it in.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+      {cuisines.map((cuisine, index) => (
+        <article class="reveal bg-white/85 p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <p class="font-display text-3xl font-semibold leading-none text-forest">{cuisine.character}</p>
+              <h3 class="mt-3 font-display text-lg font-semibold text-ink">{cuisine.name}</h3>
+            </div>
+            <span class="rounded-lg bg-surface-alt px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
+              {cuisine.pinyin}
+            </span>
+          </div>
+          <p class="mt-4 text-sm leading-relaxed text-ink-muted">{cuisine.taste}</p>
+          <p class="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-accent">{cuisine.city}</p>
+          <p class="mt-2 border-t border-line pt-2 text-sm text-ink-muted"><span class="font-semibold text-ink">Try:</span> {cuisine.dishes}</p>
+          <details class="mt-3 border-t border-line pt-3">
+            <summary class="cursor-pointer text-sm font-semibold text-accent">How it tastes & where to go</summary>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{cuisine.description}</p>
+          </details>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,100 @@
+---
+import { MapPin } from "lucide-astro";
+import { cities, dishes } from "../data/site";
+
+const pickableCities = cities.map((city) => ({
+  city: city.english,
+  name: city.name,
+}));
+
+// Server-rendered default shortlist so search engines can crawl it.
+const defaultDishes = dishes.filter((dish) => dish.city === "Beijing").slice(0, 3);
+---
+
+<section id="quickpick" class="border-b border-line/80 bg-forest text-white">
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <div class="max-w-md">
+        <p class="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.16em] text-accent-light">
+          <MapPin class="h-4 w-4" stroke-width="1.8" />
+          I'm eating in
+        </p>
+        <h2 class="mt-3 font-display text-2xl font-semibold leading-tight text-white sm:text-3xl">
+          Pick a city, get tonight's shortlist.
+        </h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        {pickableCities.map((c) => (
+          <button
+            type="button"
+            class="quick-city rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-sm font-semibold text-white/80 transition hover:bg-white/20"
+            data-city={c.city}
+          >
+            {c.city}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div id="quickpick-result" class="mt-6 grid gap-4 md:grid-cols-3">
+      {defaultDishes.map((dish) => (
+        <div class="rounded-lg border border-white/15 bg-white/[0.08] p-4">
+          <div class="flex items-center justify-between gap-3">
+            <p class="font-display text-lg font-semibold text-white">{dish.english}</p>
+            <span class="shrink-0 text-sm font-semibold text-accent-light">{dish.price}</span>
+          </div>
+          <p class="mt-1 text-sm text-white/60">{dish.name} · {dish.pinyin}</p>
+          <div class="mt-3 border-t border-white/10 pt-3 text-sm">
+            <p class="text-white/60">Order it</p>
+            <p class="mt-1 font-semibold text-white">{dish.orderPhrase} <span class="font-normal text-white/50">{dish.orderPinyin}</span></p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { dishes } from "../data/site";
+
+  const buttons = document.querySelectorAll(".quick-city");
+  const result = document.querySelector("#quickpick-result");
+
+  function render(city) {
+    if (!result) return;
+
+    const items = dishes.filter((dish) => dish.city === city).slice(0, 3);
+    if (!items.length) return;
+
+    result.innerHTML = items
+      .map(
+        (dish) => `
+        <div class="rounded-lg border border-white/15 bg-white/[0.08] p-4">
+          <div class="flex items-center justify-between gap-3">
+            <p class="font-display text-lg font-semibold text-white">${dish.english}</p>
+            <span class="shrink-0 text-sm font-semibold text-accent-light">${dish.price}</span>
+          </div>
+          <p class="mt-1 text-sm text-white/60">${dish.name} · ${dish.pinyin}</p>
+          <div class="mt-3 border-t border-white/10 pt-3 text-sm">
+            <p class="text-white/60">Order it</p>
+            <p class="mt-1 font-semibold text-white">${dish.orderPhrase} <span class="font-normal text-white/50">${dish.orderPinyin}</span></p>
+          </div>
+        </div>
+      `,
+      )
+      .join("");
+  }
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      buttons.forEach((b) => {
+        b.classList.remove("bg-accent", "text-white");
+      });
+      btn.classList.add("bg-accent", "text-white");
+      render(btn.dataset.city || "");
+    });
+  });
+
+  const first = buttons[0]?.dataset.city;
+  if (first) render(first);
+</script>

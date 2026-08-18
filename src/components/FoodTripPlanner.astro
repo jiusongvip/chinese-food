@@ -1,0 +1,306 @@
+---
+import { CalendarDays, Flame, MapPinned, WalletCards } from "lucide-astro";
+import { cities, dishes } from "../data/site";
+
+// Server-rendered sample route so search engines can crawl the planner's value.
+const dishOf = (city: string, id: string) =>
+  dishes.find((d) => d.city === city && d.id === id) ?? null;
+
+const defaultPlan = [
+  {
+    city: "Beijing",
+    foodStreets: "Guijie (Ghost Street) · Niujie · Huguosi",
+    meals: [
+      { label: "Breakfast", dish: dishOf("Beijing", "jianbing") },
+      { label: "Lunch", dish: dishOf("Beijing", "zhajiangmian") },
+      { label: "Dinner", dish: dishOf("Beijing", "peking-duck") },
+    ],
+  },
+  {
+    city: "Chengdu",
+    foodStreets: "Jinli Street · Kuanzhai Alley · Yulin",
+    meals: [
+      { label: "Breakfast", dish: null },
+      { label: "Lunch", dish: dishOf("Chengdu", "dandannoodles") },
+      { label: "Dinner", dish: dishOf("Chengdu", "mapo-doufu") },
+    ],
+  },
+  {
+    city: "Chengdu",
+    foodStreets: "Jinli Street · Kuanzhai Alley · Yulin",
+    meals: [
+      { label: "Breakfast", dish: null },
+      { label: "Lunch", dish: dishOf("Chengdu", "mapo-doufu") },
+      { label: "Dinner", dish: dishOf("Chengdu", "hotpot") },
+    ],
+  },
+];
+---
+
+
+<section id="planner" class="border-b border-line/80 bg-forest text-white">
+  <div class="section-shell">
+    <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+      <div class="reveal">
+        <p class="text-sm font-semibold uppercase tracking-[0.16em] text-accent-light">Food trip planner</p>
+        <h2 class="mt-4 max-w-2xl text-3xl leading-[1.08] tracking-[-0.03em] text-white sm:text-4xl lg:text-5xl">
+          Build a rough food route in 20 seconds.
+        </h2>
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-white/72 sm:text-lg">
+          Choose your days, cities and limits. We will shape a starting point, not a rigid schedule.
+        </p>
+      </div>
+
+      <form id="planner-form" class="reveal rounded-lg border border-white/15 bg-white/[0.08] p-5 backdrop-blur sm:p-7">
+        <div class="grid gap-5 sm:grid-cols-2">
+          <fieldset class="grid gap-2 sm:col-span-2">
+            <legend class="flex items-center gap-2 text-sm font-semibold text-white/85">
+              <MapPinned class="h-4 w-4" stroke-width="1.8" />
+              Cities
+              <span class="font-normal text-white/50">(pick one or more)</span>
+            </legend>
+            <div class="flex flex-wrap gap-2">
+              {cities.map((city) => (
+                <label class="cursor-pointer">
+                  <input type="checkbox" name="city" value={city.english} class="peer sr-only" />
+                  <span class="inline-flex items-center rounded-lg border border-white/20 bg-forest-deep px-3 py-2 text-sm font-medium text-white/70 transition peer-checked:border-accent-light peer-checked:bg-accent peer-checked:text-white">
+                    {city.english}
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <label class="grid gap-2">
+            <span class="flex items-center gap-2 text-sm font-semibold text-white/85">
+              <CalendarDays class="h-4 w-4" stroke-width="1.8" />
+              Days
+            </span>
+            <select name="days" class="h-12 rounded-lg border border-white/20 bg-forest-deep px-3 text-sm text-white focus:border-accent-light focus:outline-none">
+              <option value="3">3 days</option>
+              <option value="5">5 days</option>
+              <option value="7">7 days</option>
+              <option value="10">10 days</option>
+            </select>
+          </label>
+
+          <label class="grid gap-2">
+            <span class="flex items-center gap-2 text-sm font-semibold text-white/85">
+              <Flame class="h-4 w-4" stroke-width="1.8" />
+              Heat level
+            </span>
+            <select name="spice" class="h-12 rounded-lg border border-white/20 bg-forest-deep px-3 text-sm text-white focus:border-accent-light focus:outline-none">
+              <option value="any">Any heat</option>
+              <option value="mild">Mild</option>
+              <option value="medium">Medium</option>
+              <option value="hot">Hot</option>
+            </select>
+          </label>
+
+          <label class="grid gap-2">
+            <span class="flex items-center gap-2 text-sm font-semibold text-white/85">
+              <WalletCards class="h-4 w-4" stroke-width="1.8" />
+              Food budget
+            </span>
+            <select name="budget" class="h-12 rounded-lg border border-white/20 bg-forest-deep px-3 text-sm text-white focus:border-accent-light focus:outline-none">
+              <option value="100-180">100-180 RMB/day</option>
+              <option value="180-280">180-280 RMB/day</option>
+              <option value="280-400">280-400 RMB/day</option>
+            </select>
+          </label>
+        </div>
+
+        <button type="submit" class="primary-button mt-6 w-full">
+          Build my route
+        </button>
+      </form>
+    </div>
+
+    <div id="planner-result" class="mt-8 rounded-lg border border-white/15 bg-white/[0.08] p-5 sm:p-7">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.16em] text-accent-light">Example starting route</p>
+          <h3 class="mt-2 font-display text-2xl font-semibold text-white">Beijing → Chengdu</h3>
+          <p class="mt-2 text-sm text-white/65">3 days / 180-280 RMB food budget / any heat</p>
+        </div>
+      </div>
+      <div class="mt-6 grid gap-3 md:grid-cols-2">
+        {defaultPlan.map((day, dayIndex) => (
+          <div class="rounded-lg border border-white/15 bg-forest-deep p-4">
+            <div class="flex items-center justify-between gap-3">
+              <p class="text-sm font-semibold text-accent-light">Day {dayIndex + 1}</p>
+              <span class="rounded bg-white/10 px-2 py-0.5 text-xs font-semibold text-white/70">{day.city}</span>
+            </div>
+            <div class="mt-3 grid gap-2">
+              {day.meals.map((meal) =>
+                meal.dish ? (
+                  <div class="flex items-center justify-between gap-3 text-sm">
+                    <div>
+                      <p class="text-white/60">{meal.label}</p>
+                      <p class="font-semibold text-white">{meal.dish.english} <span class="text-white/50">/ {meal.dish.name}</span></p>
+                      <p class="text-xs text-white/40">Local to {meal.dish.city}</p>
+                    </div>
+                    <span class="text-white/60">{meal.dish.price}</span>
+                  </div>
+                ) : (
+                  <div class="flex items-center justify-between gap-3 text-sm">
+                    <div>
+                      <p class="text-white/60">{meal.label}</p>
+                      <p class="font-semibold text-white/80">Explore freely</p>
+                      <p class="text-xs text-white/40">Try {day.foodStreets}</p>
+                    </div>
+                  </div>
+                ),
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="mt-5 text-sm leading-relaxed text-white/60">
+        This is a sample route. Use the form above to build your own — each day stays in one city for a sensible length of time.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { cities, dishes } from "../data/site";
+
+  const form = document.querySelector("#planner-form");
+  const result = document.querySelector("#planner-result");
+
+  function allocateDays(cityList, totalDays) {
+    const effective = cityList.slice(0, totalDays);
+    const daysPerCity = effective.map(() => 1);
+    let remaining = totalDays - effective.length;
+
+    const order = effective
+      .map((city, i) => ({ i, stay: city.stayDays }))
+      .sort((a, b) => b.stay - a.stay);
+
+    let cursor = 0;
+    while (remaining > 0) {
+      daysPerCity[order[cursor % order.length].i] += 1;
+      remaining -= 1;
+      cursor += 1;
+    }
+
+    return { effective, daysPerCity };
+  }
+
+  function buildPlan(selectedCities, selectedSpice, selectedDays) {
+    const totalDays = Math.max(1, Math.min(Number(selectedDays), 10));
+
+    let cityList = cities.filter((city) => selectedCities.includes(city.english));
+    if (!cityList.length) cityList = [...cities];
+
+    const { effective, daysPerCity } = allocateDays(cityList, totalDays);
+
+    const plan = [];
+
+    effective.forEach((city, idx) => {
+      const stay = daysPerCity[idx];
+      let pool = dishes.filter((dish) => dish.city === city.english);
+
+      if (selectedSpice && selectedSpice !== "any") {
+        const spiced = pool.filter((dish) => dish.spice === selectedSpice);
+        if (spiced.length) pool = spiced;
+      }
+
+      for (let d = 0; d < stay; d += 1) {
+        const meals = [];
+        for (let m = 0; m < 3; m += 1) {
+          meals.push(m < pool.length ? pool[m] : null);
+        }
+        plan.push({ city: city.english, foodStreets: city.foodStreets, meals });
+      }
+    });
+
+    return plan;
+  }
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const data = new FormData(form);
+    const days = Number(data.get("days") || 3);
+    const citiesSelected = data.getAll("city").map((value) => String(value));
+    const spice = String(data.get("spice") || "any");
+    const budget = String(data.get("budget") || "180-280");
+    const plan = buildPlan(citiesSelected, spice, days);
+
+    const heading = citiesSelected.length
+      ? citiesSelected.join(" → ")
+      : "A flexible China food route";
+
+    const daysHtml = plan
+      .map((day, dayIndex) => {
+        const labels = ["Breakfast", "Lunch", "Dinner"];
+
+        const mealRows = day.meals
+          .map((dish, mealIndex) => {
+            if (dish) {
+              return `
+                  <div class="flex items-center justify-between gap-3 text-sm">
+                    <div>
+                      <p class="text-white/60">${labels[mealIndex]}</p>
+                      <p class="font-semibold text-white">${dish.english} <span class="text-white/50">/ ${dish.name}</span></p>
+                      <p class="text-xs text-white/40">Local to ${dish.city}</p>
+                    </div>
+                    <span class="text-white/60">${dish.price}</span>
+                  </div>
+                `;
+            }
+            return `
+                  <div class="flex items-center justify-between gap-3 text-sm">
+                    <div>
+                      <p class="text-white/60">${labels[mealIndex]}</p>
+                      <p class="font-semibold text-white/80">Explore freely</p>
+                      <p class="text-xs text-white/40">Try ${day.foodStreets}</p>
+                    </div>
+                  </div>
+                `;
+          })
+          .join("");
+
+        return `
+        <div class="rounded-lg border border-white/15 bg-forest-deep p-4">
+          <div class="flex items-center justify-between gap-3">
+            <p class="text-sm font-semibold text-accent-light">Day ${dayIndex + 1}</p>
+            <span class="rounded bg-white/10 px-2 py-0.5 text-xs font-semibold text-white/70">${day.city}</span>
+          </div>
+          <div class="mt-3 grid gap-2">${mealRows}</div>
+        </div>
+      `;
+      })
+      .join("");
+
+    if (result) {
+      result.innerHTML = `
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.16em] text-accent-light">Your starting route</p>
+            <h3 class="mt-2 font-display text-2xl font-semibold text-white">${heading}</h3>
+            <p class="mt-2 text-sm text-white/65">${days} days / ${budget} food budget / ${spice === "any" ? "any heat" : spice + " heat"}</p>
+          </div>
+        </div>
+        <div class="mt-6 grid gap-3 md:grid-cols-2">${daysHtml}</div>
+        <p class="mt-5 text-sm leading-relaxed text-white/60">
+          Each day stays in one city for a sensible length of time. "Local to" marks where a dish is most authentic; where a city has fewer dishes than meals, we suggest exploring its food streets instead.
+        </p>
+      `;
+      result.classList.remove("hidden");
+      result.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  // Preload the form, used by the trip template cards.
+  window.preloadPlanner = (daysValue, citiesList) => {
+    const daysSelect = form.querySelector('select[name="days"]');
+    if (daysSelect) daysSelect.value = String(daysValue);
+
+    form.querySelectorAll('input[name="city"]').forEach((input) => {
+      input.checked = citiesList.includes(input.value);
+    });
+  };
+</script>

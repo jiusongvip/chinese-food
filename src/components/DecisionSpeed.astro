@@ -1,0 +1,57 @@
+---
+import { BookOpen, Timer, UtensilsCrossed } from "lucide-astro";
+---
+
+<section id="why-fast" class="border-b border-line/80 bg-surface-alt/55">
+  <div class="section-shell">
+    <div class="reveal max-w-3xl">
+      <p class="section-kicker">Skip the reading</p>
+      <h2 class="section-title">You came to eat, not to study.</h2>
+      <p class="section-copy">
+        Most "Chinese food" pages explain the cuisine or teach you to cook it. This one answers the
+        question you actually have: what do I eat tonight, how much, and how do I order it?
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-4 md:grid-cols-3">
+      <div class="reveal rounded-lg border border-line bg-white p-6">
+        <div class="flex items-center gap-2 text-ink-muted">
+          <BookOpen class="h-5 w-5" stroke-width="1.8" />
+          <h3 class="font-display text-lg font-semibold text-ink">Wikipedia</h3>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+          Explains what Chinese food is and where each cuisine comes from.
+        </p>
+        <p class="mt-4 border-t border-line pt-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-soft">
+          Hours of reading · no prices · no ordering help
+        </p>
+      </div>
+
+      <div class="reveal rounded-lg border border-line bg-white p-6">
+        <div class="flex items-center gap-2 text-ink-muted">
+          <Timer class="h-5 w-5" stroke-width="1.8" />
+          <h3 class="font-display text-lg font-semibold text-ink">Recipe blogs</h3>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+          Teach you to cook Chinese food at home, ingredient by ingredient.
+        </p>
+        <p class="mt-4 border-t border-line pt-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-soft">
+          Thirty minutes of scrolling · not built for travel
+        </p>
+      </div>
+
+      <div class="reveal rounded-lg border border-forest/30 bg-forest p-6 text-white">
+        <div class="flex items-center gap-2 text-accent-light">
+          <UtensilsCrossed class="h-5 w-5" stroke-width="1.8" />
+          <h3 class="font-display text-lg font-semibold text-white">This guide</h3>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-white/72">
+          Tonight's dish, its price and how to order it — city by city.
+        </p>
+        <p class="mt-4 border-t border-white/15 pt-3 text-xs font-semibold uppercase tracking-[0.12em] text-accent-light">
+          Three seconds · prices included · built for travel
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

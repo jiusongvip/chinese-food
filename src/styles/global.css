@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-surface: #f4f5ef;
+    --color-surface-alt: #e7ebe3;
+    --color-ink: #14201b;
+    --color-ink-muted: #5b665f;
+    --color-accent: #c6472e;
+    --color-forest: #17352d;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-surface);
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: "Source Sans 3 Variable", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Outfit Variable", system-ui, sans-serif;
+  }
+
+  ::selection {
+    background: rgba(198, 71, 46, 0.18);
+    color: #14201b;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  .section-shell {
+    @apply mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28;
+  }
+
+  .section-kicker {
+    @apply mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-accent;
+  }
+
+  .section-title {
+    @apply max-w-4xl text-3xl leading-[1.08] tracking-[-0.03em] text-ink sm:text-4xl lg:text-5xl;
+  }
+
+  .section-copy {
+    @apply mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg;
+  }
+
+  .card {
+    @apply overflow-hidden rounded-lg border border-line bg-white/75;
+  }
+
+  .primary-button {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white shadow-soft transition duration-200 hover:bg-accent-dark focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 active:translate-y-[1px];
+  }
+
+  .secondary-button {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-forest/15 bg-white/80 px-5 py-3 text-sm font-semibold text-forest transition duration-200 hover:border-forest/35 hover:bg-white focus:outline-none focus:ring-2 focus:ring-forest focus:ring-offset-2 active:translate-y-[1px];
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-anim {
+  opacity: 0;
+  animation: heroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-anim-delay {
+  animation-delay: 140ms;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  background: #dfe5da;
+  border-radius: 0.5rem;
+  font-family: "Source Sans 3 Variable", system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-anim,
+  .reveal {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,84 @@
+---
+import { ArrowUpRight } from "lucide-astro";
+import { cities } from "../data/site";
+---
+
+<section id="cities" class="border-b border-line/80 bg-surface-alt/55">
+  <div class="section-shell">
+    <div class="reveal max-w-3xl">
+      <p class="section-kicker">Where to eat by city</p>
+      <h2 class="section-title">Pick a city, then let the food shape the trip.</h2>
+      <p class="section-copy">
+        These six cities give you the clearest first taste of China. Each one has a distinct flavor, budget and pace.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      {cities.map((city) => (
+        <article
+          data-city={city.english}
+          class="city-card reveal group cursor-pointer overflow-hidden rounded-lg border border-line bg-white"
+        >
+          <div class="relative aspect-[4/3] overflow-hidden bg-surface-alt">
+            <img
+              src={city.image}
+              alt={`${city.english} food scene`}
+              class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+              width="800"
+              height="600"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-forest/70 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 text-white">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.12em] text-white/75">{city.name}</p>
+                <h3 class="mt-1 font-display text-2xl font-semibold">{city.english}</h3>
+              </div>
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/30 bg-white/10 backdrop-blur">
+                <ArrowUpRight class="h-4 w-4" stroke-width="1.8" />
+              </span>
+            </div>
+          </div>
+          <div class="p-5">
+            <p class="text-sm leading-relaxed text-ink-muted">{city.bestFor}.</p>
+            <div class="mt-4 grid gap-3 text-sm">
+              <div class="flex items-center justify-between border-t border-line pt-3">
+                <span class="text-ink-soft">Signature</span>
+                <span class="text-right font-semibold text-forest">{city.signature}</span>
+              </div>
+              <div class="flex items-start justify-between gap-3 border-t border-line pt-3">
+                <span class="shrink-0 text-ink-soft">Food streets</span>
+                <span class="text-right font-semibold text-forest">{city.foodStreets}</span>
+              </div>
+              <div class="flex items-center justify-between border-t border-line pt-3">
+                <span class="text-ink-soft">Suggested time</span>
+                <span class="font-semibold text-forest">{city.days}</span>
+              </div>
+              <div class="flex items-center justify-between border-t border-line pt-3">
+                <span class="text-ink-soft">Food budget</span>
+                <span class="font-semibold text-forest">{city.budget}</span>
+              </div>
+            </div>
+            <details class="mt-3 border-t border-line pt-3">
+              <summary class="cursor-pointer text-sm font-semibold text-accent">Why go & how long</summary>
+              <p class="mt-2 text-sm leading-relaxed text-ink-muted">{city.intro}</p>
+            </details>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll(".city-card").forEach((card) => {
+    card.addEventListener("click", (event) => {
+      if (event.target.closest("details")) return;
+      event.preventDefault();
+      const city = card.getAttribute("data-city") || "";
+      document.getElementById("dishes")?.scrollIntoView({ behavior: "smooth" });
+      window.filterDishesByCity?.(city);
+      window.highlightCity?.(city);
+    });
+  });
+</script>

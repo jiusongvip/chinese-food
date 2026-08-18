@@ -1,0 +1,80 @@
+---
+import "leaflet/dist/leaflet.css";
+import { MapPinned } from "lucide-astro";
+---
+
+<section id="map" class="border-b border-line/80 bg-white/45">
+  <div class="section-shell">
+    <div class="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-center">
+      <div class="reveal">
+        <p class="section-kicker">National food map</p>
+        <h2 class="section-title">See where each flavor lives.</h2>
+        <p class="section-copy">
+          Use the map to connect food regions to travel routes. Beijing and Xi'an make a strong northern start, while Chengdu, Chongqing and Guangzhou anchor the south.
+        </p>
+        <div class="mt-6 flex items-center gap-2 text-sm font-medium text-ink-muted">
+          <MapPinned class="h-4 w-4 text-accent" stroke-width="1.8" />
+          Interactive map with food-city markers
+        </div>
+      </div>
+
+      <div class="reveal overflow-hidden rounded-lg border border-line shadow-soft">
+        <div id="food-map" class="h-[480px] w-full"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import L from "leaflet";
+
+  const container = document.querySelector("#food-map");
+
+  if (container) {
+    const map = L.map(container, {
+      center: [34.5, 104.8],
+      zoom: 4,
+      scrollWheelZoom: false,
+    });
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 18,
+    }).addTo(map);
+
+    const markers = [
+      { name: "Beijing", lat: 39.9042, lng: 116.4074, note: "Peking duck and northern noodles" },
+      { name: "Chengdu", lat: 30.5728, lng: 104.0668, note: "Sichuan pepper and mapo tofu" },
+      { name: "Xi'an", lat: 34.3416, lng: 108.9398, note: "Roujiamo and lamb paomo" },
+      { name: "Shanghai", lat: 31.2304, lng: 121.4737, note: "Xiaolongbao and pan-fried buns" },
+      { name: "Guangzhou", lat: 23.1291, lng: 113.2644, note: "Cantonese dim sum and wonton noodles" },
+      { name: "Chongqing", lat: 29.4316, lng: 106.9123, note: "Hot pot and mountain-city spice" },
+    ];
+
+    const markerRefs = {};
+    const baseStyle = { radius: 9, color: "#C6472E", weight: 2, fillColor: "#F4D7CC", fillOpacity: 0.95 };
+
+    markers.forEach((marker) => {
+      const m = L.circleMarker([marker.lat, marker.lng], baseStyle)
+        .addTo(map)
+        .bindPopup(`<strong>${marker.name}</strong><br>${marker.note}`);
+      markerRefs[marker.name] = m;
+    });
+
+    window.highlightCity = (cityName) => {
+      const m = markerRefs[cityName];
+      if (!m) return;
+
+      Object.keys(markerRefs).forEach((name) => {
+        markerRefs[name].setStyle(
+          name === cityName
+            ? { radius: 14, color: "#17352D", weight: 3, fillColor: "#C6472E", fillOpacity: 1 }
+            : { ...baseStyle },
+        );
+      });
+
+      map.setView(m.getLatLng(), Math.max(map.getZoom(), 6), { animate: true });
+      m.openPopup();
+    };
+  }
+</script>

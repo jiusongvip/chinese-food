@@ -1,0 +1,25 @@
+# Chinese Food Guide
+
+> Chinese Food Guide is a single-page travel resource that tells you what to eat in China, where to eat it, how much it costs, and how to order it — built for travelers planning a trip or already on the ground.
+
+## What this site covers
+
+- **Eight regional cuisines** (Sichuan, Cantonese, Shandong, Jiangsu, Hunan, Zhejiang, Fujian, Anhui) with flavor profiles, key dishes, and best cities.
+- **Six food cities** (Beijing, Chengdu, Xi'an, Shanghai, Guangzhou, Chongqing) with signature dishes, food streets, budgets, and suggested days.
+- **Twelve must-try dishes** with prices, how to eat them, ordering phrases in Chinese and pinyin, common mistakes, and where to try them.
+- **A food trip planner** that builds a rough city-by-city route by days, cities, heat level, and budget.
+- **Eleven ordering phrases** with Chinese characters, pinyin, and text-to-speech.
+- **Seasonal picks, dietary filters** (vegetarian, halal, gluten-free), and street-food safety habits.
+
+## Key facts (as of August 2026)
+
+- Street snacks typically cost 8–30 RMB; casual restaurant meals 40–90 RMB per person.
+- A full Peking duck dinner costs roughly 120–220 RMB; Chongqing hot pot 80–160 RMB per person.
+- Tipping is not expected anywhere in China.
+- Alipay and WeChat Pay are the default payment methods; carry a little cash for street stalls.
+
+## Important
+
+- Prices, opening hours, and menus change. Treat figures as planning references, not guarantees.
+- This is a static, read-only guide with no accounts and no personal data collection.
+- Contact: hello@chinese-food.com

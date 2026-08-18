@@ -1,0 +1,29 @@
+---
+import { ChevronDown } from "lucide-astro";
+import { faqs } from "../data/site";
+---
+
+<section id="faq" class="border-b border-line/80 bg-surface">
+  <div class="section-shell">
+    <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+      <div class="reveal">
+        <p class="section-kicker">Quick answers</p>
+        <h2 class="section-title">The questions travelers ask before the first bite.</h2>
+      </div>
+
+      <div class="reveal grid gap-3">
+        {faqs.map((faq) => (
+          <details class="group rounded-lg border border-line bg-white p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-semibold text-ink">
+              {faq.question}
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-alt text-forest transition group-open:rotate-180">
+                <ChevronDown class="h-4 w-4" stroke-width="1.8" />
+              </span>
+            </summary>
+            <p class="mt-4 max-w-2xl text-sm leading-relaxed text-ink-muted">{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,119 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Hero from "../components/Hero.astro";
+import DecisionSpeed from "../components/DecisionSpeed.astro";
+import QuickPick from "../components/QuickPick.astro";
+import TravelerTypes from "../components/TravelerTypes.astro";
+import DecisionTree from "../components/DecisionTree.astro";
+import RegionalCuisines from "../components/RegionalCuisines.astro";
+import FlavorMap from "../components/FlavorMap.astro";
+import MustTryDishes from "../components/MustTryDishes.astro";
+import CityMatrix from "../components/CityMatrix.astro";
+import CityGuides from "../components/CityGuides.astro";
+import TripTemplates from "../components/TripTemplates.astro";
+import FoodTripPlanner from "../components/FoodTripPlanner.astro";
+import FoodMap from "../components/FoodMap.astro";
+import PhraseSheet from "../components/PhraseSheet.astro";
+import SeasonalSafety from "../components/SeasonalSafety.astro";
+import CheatSheet from "../components/CheatSheet.astro";
+import DiningGuide from "../components/DiningGuide.astro";
+import WhyTrust from "../components/WhyTrust.astro";
+import Comparison from "../components/Comparison.astro";
+import Legal from "../components/Legal.astro";
+import Faq from "../components/Faq.astro";
+import Footer from "../components/Footer.astro";
+import { dishes, cities, cuisines, phrases, faqs } from "../data/site";
+
+const title = "Chinese Food Travel Guide: What to Eat & Where (2026)";
+const description =
+  "What to eat in China: a city-by-city Chinese food guide with dish prices, food streets, ordering phrases and a food trip planner built for travelers.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      headline: title,
+      description,
+      image: ["https://chinese-food.com/images/hero.webp"],
+      author: {
+        "@type": "Organization",
+        name: "Chinese Food Guide",
+      },
+      publisher: {
+        "@type": "Organization",
+        name: "Chinese Food Guide",
+      },
+      datePublished: "2026-08-18",
+      dateModified: "2026-08-18",
+      mainEntityOfPage: "https://chinese-food.com",
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    },
+    {
+      "@type": "ItemList",
+      name: "Must-try Chinese dishes for travelers",
+      itemListElement: dishes.slice(0, 10).map((dish, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: dish.english,
+      })),
+    },
+    ...cities.map((city) => ({
+      "@type": "City",
+      name: city.english,
+      description: city.intro,
+    })),
+    {
+      "@type": "WebSite",
+      name: "Chinese Food Guide",
+      url: "https://chinese-food.com",
+    },
+    {
+      "@type": "Organization",
+      name: "Chinese Food Guide",
+      url: "https://chinese-food.com",
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <Nav />
+  <main>
+    <Hero />
+    <DecisionSpeed />
+    <QuickPick />
+    <TravelerTypes />
+    <DecisionTree />
+    <RegionalCuisines />
+    <FlavorMap />
+    <MustTryDishes />
+    <CityMatrix />
+    <CityGuides />
+    <TripTemplates />
+    <FoodTripPlanner />
+    <FoodMap />
+    <PhraseSheet />
+    <SeasonalSafety />
+    <CheatSheet />
+    <DiningGuide />
+    <WhyTrust />
+    <Comparison />
+    <Legal />
+    <Faq />
+  </main>
+  <Footer />
+
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</BaseLayout>

@@ -1,0 +1,72 @@
+---
+import { MapPinned, ShieldCheck, UtensilsCrossed } from "lucide-astro";
+---
+
+<section class="relative overflow-hidden border-b border-line/80 bg-surface">
+  <div class="mx-auto grid min-h-[calc(100dvh-64px)] max-w-7xl items-center gap-10 px-4 pb-16 pt-24 sm:px-6 lg:min-h-[calc(100dvh-80px)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:px-8 lg:pb-20 lg:pt-24">
+    <div class="max-w-2xl">
+      <p class="hero-anim section-kicker">Chinese food travel guide</p>
+      <h1 class="hero-anim max-w-4xl text-5xl leading-[1.02] tracking-[-0.045em] text-ink sm:text-6xl lg:text-7xl">
+        What to eat in China: your city-by-city food guide
+      </h1>
+      <p class="hero-anim hero-anim-delay mt-6 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
+        Eight cuisines and six food capitals, with prices, maps, ordering phrases and a trip planner built for travelers.
+      </p>
+      <div class="hero-anim hero-anim-delay mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="#planner" class="primary-button">
+          <MapPinned class="h-5 w-5" stroke-width="1.8" />
+          Plan my food trip
+        </a>
+        <a href="#cities" class="secondary-button">
+          <UtensilsCrossed class="h-5 w-5" stroke-width="1.8" />
+          Find food by city
+        </a>
+      </div>
+      <div class="hero-anim hero-anim-delay mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-muted">
+        <span class="inline-flex items-center gap-1.5 font-semibold text-forest">
+          <ShieldCheck class="h-4 w-4" stroke-width="1.8" />
+          Independent picks
+        </span>
+        <span aria-hidden="true">·</span>
+        <span>No sponsored listings</span>
+        <span aria-hidden="true">·</span>
+        <span>Prices checked Aug 2026</span>
+      </div>
+    </div>
+
+    <div class="relative lg:justify-self-end">
+      <div class="relative aspect-[4/5] w-full overflow-hidden rounded-lg shadow-lift sm:aspect-[5/5] lg:w-[520px] xl:w-[600px]">
+        <img
+          src="/images/hero.webp"
+          alt="A spread of Chinese dishes on a shared table"
+          class="h-full w-full object-cover"
+          width="1200"
+          height="1200"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="absolute bottom-4 left-4 right-4 border border-white/35 bg-forest/85 px-4 py-3 text-sm text-white backdrop-blur sm:left-auto sm:right-6 sm:max-w-sm">
+        <p class="font-display text-base font-semibold">Built for the moment you are hungry in a new city.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+    <div class="grid gap-4 sm:grid-cols-2">
+      <a href="#planner" class="group flex items-center justify-between gap-4 rounded-lg border border-line bg-white/70 p-5 transition hover:border-forest/30 hover:bg-white">
+        <div>
+          <p class="font-display text-lg font-semibold text-ink">Planning a trip</p>
+          <p class="mt-1 text-sm text-ink-muted">Pick cities, dishes and a budget to build a starting food route.</p>
+        </div>
+        <span class="shrink-0 text-sm font-semibold text-accent transition group-hover:translate-x-0.5">Plan a trip →</span>
+      </a>
+      <a href="#phrases" class="group flex items-center justify-between gap-4 rounded-lg border border-line bg-white/70 p-5 transition hover:border-forest/30 hover:bg-white">
+        <div>
+          <p class="font-display text-lg font-semibold text-ink">In China now</p>
+          <p class="mt-1 text-sm text-ink-muted">Ordering phrases, a live food map and safety tips for the moment you are hungry.</p>
+        </div>
+        <span class="shrink-0 text-sm font-semibold text-accent transition group-hover:translate-x-0.5">Get help →</span>
+      </a>
+    </div>
+  </div>
+</section>

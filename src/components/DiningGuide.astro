@@ -1,0 +1,66 @@
+---
+const scenes = [
+  {
+    num: "01",
+    title: "Scan to order",
+    text: "Most casual restaurants put a QR code on the table. Scan with WeChat or Alipay, pick dishes, and pay in the app.",
+  },
+  {
+    num: "02",
+    title: "The tea fee (茶位费)",
+    text: "Dim sum and Cantonese spots often charge a small per-person tea fee. It is normal, not a scam.",
+  },
+  {
+    num: "03",
+    title: "Serving chopsticks (公筷)",
+    text: "Shared dishes come with serving chopsticks or spoons. Use those for communal plates, not your own.",
+  },
+  {
+    num: "04",
+    title: "Calling the server",
+    text: "A raised hand and a clear 服务员 (fúwùyuán) gets attention faster than waiting for eye contact.",
+  },
+  {
+    num: "05",
+    title: "Rice and tea refills",
+    text: "Rice and tea refills are often free or cheap. Point, or say 再来一碗米饭 for one more bowl of rice.",
+  },
+  {
+    num: "06",
+    title: "Taking leftovers",
+    text: "Ask 可以打包吗 to box up leftovers. Most restaurants will gladly pack it for you.",
+  },
+  {
+    num: "07",
+    title: "Paying the bill",
+    text: "Scan the QR code or wave someone down with 买单. Prices are final — there is no tipping.",
+  },
+  {
+    num: "08",
+    title: "Queuing with a number",
+    text: "Popular restaurants hand out number tickets at the door. Grab one before you wander off.",
+  },
+];
+---
+
+<section id="dining-guide" class="border-b border-line/80 bg-surface">
+  <div class="section-shell">
+    <div class="reveal max-w-3xl">
+      <p class="section-kicker">Dining guide</p>
+      <h2 class="section-title">How a Chinese restaurant actually works.</h2>
+      <p class="section-copy">
+        Eight real situations you will meet on your first meal — so nothing at the table feels like a surprise.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {scenes.map((scene) => (
+        <div class="reveal rounded-lg border border-line bg-white p-5">
+          <p class="font-display text-2xl font-semibold text-accent">{scene.num}</p>
+          <h3 class="mt-3 font-display text-lg font-semibold text-ink">{scene.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">{scene.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

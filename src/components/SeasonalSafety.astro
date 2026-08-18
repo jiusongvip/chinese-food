@@ -1,0 +1,100 @@
+---
+import { CalendarRange, Leaf, ShieldCheck } from "lucide-astro";
+
+const seasonal = [
+  { season: "Winter", pick: "Tanghulu, hot pot, lamb paomo, roasted sweet potato", why: "Warming, hearty dishes for the coldest months." },
+  { season: "Spring", pick: "Fresh greens, bamboo shoots, spring tea, qingtuan", why: "Tender shoots and greens at their peak freshness." },
+  { season: "Summer", pick: "Liangpi, bingfen, wonton noodles, light Cantonese soups", why: "Cold noodles and light soups beat the heat." },
+  { season: "Autumn", pick: "Hairy crab, chestnuts, mooncakes, braised meats", why: "The harvest season for crab and rich, braised flavors." },
+];
+
+const safety = [
+  "Choose stalls with fast turnover and food cooked in front of you.",
+  "Carry a small amount of cash; street stalls do not always accept cards.",
+  "Use bottled water for drinking, but hot cooked dishes are generally safe.",
+  "Keep peanut, shellfish and sesame phrases saved in your phone.",
+];
+---
+
+<section id="safety" class="border-b border-line/80 bg-white/45">
+  <div class="section-shell">
+    <div class="reveal max-w-3xl">
+      <p class="section-kicker">Eat with confidence</p>
+      <h2 class="section-title">Season, diet and safety in one place.</h2>
+      <p class="section-copy">
+        Good Chinese food is not a gamble. A few filters and habits make it much easier to eat broadly without stress.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-10 lg:grid-cols-3">
+      <div class="reveal border-t-2 border-accent pt-5">
+        <div class="flex items-center gap-2 text-forest">
+          <CalendarRange class="h-5 w-5" stroke-width="1.8" />
+          <h3 class="font-display text-xl font-semibold">What to eat now</h3>
+        </div>
+        <div class="mt-5 grid gap-4">
+          {seasonal.map((item) => (
+            <div>
+              <p class="text-sm font-semibold text-accent">{item.season}</p>
+              <p class="mt-1 text-sm leading-relaxed text-ink-muted">{item.pick}</p>
+              <p class="mt-1 text-xs text-ink-soft">{item.why}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="reveal border-t-2 border-forest pt-5">
+        <div class="flex items-center gap-2 text-forest">
+          <Leaf class="h-5 w-5" stroke-width="1.8" />
+          <h3 class="font-display text-xl font-semibold">Dietary filters</h3>
+        </div>
+        <div class="mt-5 grid gap-3 text-sm leading-relaxed text-ink-muted">
+          <p><strong class="text-ink">Vegetarian:</strong> Buddhist restaurants, tofu dishes and vegetable noodles are common. Ask for no meat or broth.</p>
+          <p><strong class="text-ink">Halal:</strong> Xi'an and northwest China have strong halal food cultures.</p>
+          <p><strong class="text-ink">Gluten-free:</strong> Rice, rice noodles, many tofu dishes and Cantonese steamed fish are useful starting points.</p>
+        </div>
+        <div class="mt-4 grid gap-2 border-t border-line pt-4">
+          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-accent">Quick filter the dish list</p>
+          <a href="#dishes" class="diet-chip flex items-center justify-between rounded-lg border border-line bg-white px-3 py-2 text-sm font-semibold text-forest transition hover:border-forest/30" data-filter="vegetarian">
+            Vegetarian options
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="#dishes" class="diet-chip flex items-center justify-between rounded-lg border border-line bg-white px-3 py-2 text-sm font-semibold text-forest transition hover:border-forest/30" data-filter="halal">
+            Halal options
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="#dishes" class="diet-chip flex items-center justify-between rounded-lg border border-line bg-white px-3 py-2 text-sm font-semibold text-forest transition hover:border-forest/30" data-filter="gluten-free">
+            Gluten-free options
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal border-t-2 border-accent pt-5">
+        <div class="flex items-center gap-2 text-forest">
+          <ShieldCheck class="h-5 w-5" stroke-width="1.8" />
+          <h3 class="font-display text-xl font-semibold">Safety habits</h3>
+        </div>
+        <ul class="mt-5 grid gap-3 text-sm leading-relaxed text-ink-muted">
+          {safety.map((item) => (
+            <li class="flex gap-3">
+              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll(".diet-chip").forEach((chip) => {
+    chip.addEventListener("click", (event) => {
+      event.preventDefault();
+      const filter = chip.getAttribute("data-filter") || "";
+      document.getElementById("dishes")?.scrollIntoView({ behavior: "smooth" });
+      window.applyDishFilter?.(filter);
+    });
+  });
+</script>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Chongqing hot pot, half spicy and half mild">
+  <rect width="800" height="600" fill="#F4E3DD" />
+  <!-- steam -->
+  <path d="M300 128 C 276 92, 324 72, 300 36" stroke="#C6472E" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.7" />
+  <path d="M400 118 C 384 80, 420 60, 400 28" stroke="#C6472E" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.55" />
+  <path d="M500 128 C 524 92, 476 72, 500 36" stroke="#C6472E" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.7" />
+  <!-- pot rim -->
+  <ellipse cx="400" cy="452" rx="262" ry="96" fill="#0E241F" />
+  <ellipse cx="400" cy="392" rx="262" ry="96" fill="#17352D" />
+  <!-- broth surface -->
+  <ellipse cx="400" cy="372" rx="230" ry="84" fill="#FFFFFF" />
+  <path d="M170 372 A230 84 0 0 1 400 288 L400 372 Z" fill="#C6472E" />
+  <path d="M170 372 A230 84 0 0 0 400 456 L400 372 Z" fill="#F4D7CC" />
+  <path d="M170 372 A230 84 0 0 0 630 372 L400 372 Z" fill="#C6472E" />
+  <!-- divider -->
+  <rect x="394" y="284" width="12" height="176" fill="#17352D" />
+  <!-- ingredients on spicy side -->
+  <circle cx="280" cy="352" r="26" fill="#8F2E1D" />
+  <circle cx="330" cy="330" r="20" fill="#5B665F" />
+  <circle cx="250" cy="316" r="18" fill="#C6472E" />
+  <!-- ingredients on mild side -->
+  <circle cx="470" cy="340" r="22" fill="#5B665F" />
+  <circle cx="530" cy="356" r="20" fill="#8F2E1D" />
+  <circle cx="500" cy="316" r="17" fill="#C6472E" />
+  <!-- chopsticks -->
+  <rect x="560" y="180" width="12" height="260" rx="6" fill="#17352D" transform="rotate(18 566 310)" />
+  <rect x="600" y="188" width="12" height="260" rx="6" fill="#3D5A50" transform="rotate(18 606 318)" />
+</svg>

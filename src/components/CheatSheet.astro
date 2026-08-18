@@ -1,0 +1,72 @@
+---
+import { Banknote, Clock, HandCoins, Smartphone } from "lucide-astro";
+
+const priceRows = [
+  { item: "Street snack (jianbing, roujiamo)", price: "8-30 RMB" },
+  { item: "Casual restaurant meal", price: "40-90 RMB" },
+  { item: "Chongqing hot pot", price: "80-160 RMB / person" },
+  { item: "Full Peking duck dinner", price: "120-220 RMB" },
+  { item: "Xiaolongbao or dim sum", price: "18-38 RMB" },
+];
+---
+
+<section id="cheatsheet" class="border-b border-line/80 bg-white/45">
+  <div class="section-shell">
+    <div class="reveal max-w-3xl">
+      <p class="section-kicker">Travel cheat sheet</p>
+      <h2 class="section-title">The quick facts before you land.</h2>
+      <p class="section-copy">
+        Prices, payment and meal times in one glance, so you spend less time figuring it out at the table.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-10 lg:grid-cols-2">
+      <div class="reveal rounded-lg border border-line bg-white p-6">
+        <div class="flex items-center gap-2 text-forest">
+          <Banknote class="h-5 w-5" stroke-width="1.8" />
+          <h3 class="font-display text-xl font-semibold">What food costs</h3>
+        </div>
+        <dl class="mt-5 grid gap-3">
+          {priceRows.map((row) => (
+            <div class="flex items-center justify-between gap-4 border-t border-line pt-3 text-sm">
+              <dt class="text-ink-muted">{row.item}</dt>
+              <dd class="text-right font-semibold text-forest">{row.price}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div class="reveal grid gap-5">
+        <div class="rounded-lg border border-line bg-white p-6">
+          <div class="flex items-center gap-2 text-forest">
+            <Smartphone class="h-5 w-5" stroke-width="1.8" />
+            <h3 class="font-display text-xl font-semibold">Paying</h3>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+            Alipay and WeChat Pay are the default. Carry a little cash for street stalls, and skip credit cards except at hotels.
+          </p>
+        </div>
+
+        <div class="rounded-lg border border-line bg-white p-6">
+          <div class="flex items-center gap-2 text-forest">
+            <Clock class="h-5 w-5" stroke-width="1.8" />
+            <h3 class="font-display text-xl font-semibold">Meal times</h3>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+            Breakfast 6-9, lunch 11-13, dinner 17-20. Late-night street food runs well past 22 in bigger cities.
+          </p>
+        </div>
+
+        <div class="rounded-lg border border-line bg-white p-6">
+          <div class="flex items-center gap-2 text-forest">
+            <HandCoins class="h-5 w-5" stroke-width="1.8" />
+            <h3 class="font-display text-xl font-semibold">Tipping</h3>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+            No tipping anywhere. Prices shown are what you pay, and staff may politely refuse an extra tip.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,102 @@
+---
+function mark(level: string) {
+  if (level === "strong") return '<span class="font-semibold text-accent">✓</span>';
+  if (level === "partial") return '<span class="text-ink-soft">△</span>';
+  return '<span class="text-ink-soft">—</span>';
+}
+
+const rows = [
+  {
+    need: "City-by-city food mapping",
+    wiki: "partial",
+    recipe: "partial",
+    delivery: "none",
+    listicle: "partial",
+    us: "strong",
+  },
+  {
+    need: "RMB price ranges",
+    wiki: "none",
+    recipe: "none",
+    delivery: "none",
+    listicle: "partial",
+    us: "strong",
+  },
+  {
+    need: "Ordering phrases with pinyin & audio",
+    wiki: "none",
+    recipe: "none",
+    delivery: "none",
+    listicle: "none",
+    us: "strong",
+  },
+  {
+    need: "Trip planner & ready-made routes",
+    wiki: "none",
+    recipe: "none",
+    delivery: "none",
+    listicle: "none",
+    us: "strong",
+  },
+  {
+    need: "Seasonal & dietary guidance",
+    wiki: "partial",
+    recipe: "partial",
+    delivery: "none",
+    listicle: "partial",
+    us: "strong",
+  },
+  {
+    need: "On-the-ground help (in China now)",
+    wiki: "none",
+    recipe: "none",
+    delivery: "none",
+    listicle: "none",
+    us: "strong",
+  },
+];
+---
+
+<section id="compare" class="border-b border-line/80 bg-white/45">
+  <div class="section-shell">
+    <div class="reveal max-w-3xl">
+      <p class="section-kicker">Why this guide is different</p>
+      <h2 class="section-title">Most "Chinese food" pages stop right where your trip begins.</h2>
+      <p class="section-copy">
+        Wikipedia explains the cuisine, recipe blogs teach you to cook it, and delivery apps only serve your hometown.
+        This guide fills the gap: what to eat, where, for how much, and how to order it once you land.
+      </p>
+    </div>
+
+    <div class="reveal mt-12 overflow-x-auto rounded-lg border border-line bg-white">
+      <table class="w-full min-w-[720px] border-collapse text-sm">
+        <thead>
+          <tr class="border-b border-line bg-surface-alt/70 text-left">
+            <th class="px-5 py-4 font-display text-base font-semibold text-ink">Traveler need</th>
+            <th class="px-4 py-4 text-center font-semibold text-ink-muted">Wikipedia</th>
+            <th class="px-4 py-4 text-center font-semibold text-ink-muted">Recipe sites</th>
+            <th class="px-4 py-4 text-center font-semibold text-ink-muted">Delivery apps</th>
+            <th class="px-4 py-4 text-center font-semibold text-ink-muted">Travel listicles</th>
+            <th class="px-4 py-4 text-center font-display font-semibold text-forest">This guide</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr class="border-b border-line/70 last:border-0">
+              <td class="px-5 py-4 font-medium text-ink">{row.need}</td>
+              <td class="px-4 py-4 text-center"><span set:html={mark(row.wiki)} /></td>
+              <td class="px-4 py-4 text-center"><span set:html={mark(row.recipe)} /></td>
+              <td class="px-4 py-4 text-center"><span set:html={mark(row.delivery)} /></td>
+              <td class="px-4 py-4 text-center"><span set:html={mark(row.listicle)} /></td>
+              <td class="px-4 py-4 text-center bg-accent-light/50"><span set:html={mark(row.us)} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="reveal mt-4 text-sm text-ink-muted">
+      ✓ covers the need &nbsp;·&nbsp; △ partial &nbsp;·&nbsp; — not addressed
+    </p>
+  </div>
+</section>

@@ -1,0 +1,84 @@
+---
+const flavorRows = [
+  { name: "Sichuan", char: "川", spice: 5, sweet: 1, rich: 4 },
+  { name: "Hunan", char: "湘", spice: 5, sweet: 1, rich: 3 },
+  { name: "Anhui", char: "徽", spice: 1, sweet: 1, rich: 4 },
+  { name: "Jiangsu", char: "苏", spice: 0, sweet: 4, rich: 2 },
+  { name: "Cantonese", char: "粤", spice: 0, sweet: 3, rich: 3 },
+  { name: "Zhejiang", char: "浙", spice: 0, sweet: 3, rich: 2 },
+  { name: "Fujian", char: "闽", spice: 0, sweet: 2, rich: 5 },
+  { name: "Shandong", char: "鲁", spice: 0, sweet: 1, rich: 4 },
+];
+---
+
+<section id="flavor-map" class="border-b border-line/80 bg-surface-alt/55">
+  <div class="section-shell">
+    <div class="reveal max-w-3xl">
+      <p class="section-kicker">Flavor at a glance</p>
+      <h2 class="section-title">Eight cuisines, three flavor dials.</h2>
+      <p class="section-copy">
+        Compare spice, sweetness and richness across China's eight great cuisines before you order, so the first
+        bite is never a surprise.
+      </p>
+    </div>
+
+    <div class="reveal mt-10 overflow-x-auto rounded-lg border border-line bg-white">
+      <table class="w-full min-w-[600px] border-collapse text-sm">
+        <thead>
+          <tr class="border-b border-line bg-surface-alt/70 text-left">
+            <th class="px-5 py-4 font-display text-base font-semibold text-ink">Cuisine</th>
+            <th class="px-4 py-4 font-semibold text-ink-muted">Spice</th>
+            <th class="px-4 py-4 font-semibold text-ink-muted">Sweetness</th>
+            <th class="px-4 py-4 font-semibold text-ink-muted">Richness</th>
+          </tr>
+        </thead>
+        <tbody>
+          {flavorRows.map((row) => (
+            <tr class="border-b border-line/70 last:border-0">
+              <td class="px-5 py-4">
+                <p class="font-display font-semibold text-forest">{row.name}</p>
+                <p class="text-xs text-ink-muted">{row.char}</p>
+              </td>
+              <td class="px-4 py-4">
+                <div class="flex items-center gap-1" aria-label={`Spice ${row.spice} of 5`}>
+                  {Array.from({ length: 5 }, (_, i) => (
+                    <span class={`inline-block h-2.5 w-2.5 rounded-full ${i < row.spice ? "bg-accent" : "border border-line"}`}></span>
+                  ))}
+                </div>
+              </td>
+              <td class="px-4 py-4">
+                <div class="flex items-center gap-1" aria-label={`Sweetness ${row.sweet} of 5`}>
+                  {Array.from({ length: 5 }, (_, i) => (
+                    <span class={`inline-block h-2.5 w-2.5 rounded-full ${i < row.sweet ? "bg-forest" : "border border-line"}`}></span>
+                  ))}
+                </div>
+              </td>
+              <td class="px-4 py-4">
+                <div class="flex items-center gap-1" aria-label={`Richness ${row.rich} of 5`}>
+                  {Array.from({ length: 5 }, (_, i) => (
+                    <span class={`inline-block h-2.5 w-2.5 rounded-full ${i < row.rich ? "bg-ink" : "border border-line"}`}></span>
+                  ))}
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="reveal mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-ink-muted">
+      <span class="inline-flex items-center gap-1.5">
+        <span class="inline-block h-2.5 w-2.5 rounded-full bg-accent"></span>
+        Spice (heat)
+      </span>
+      <span class="inline-flex items-center gap-1.5">
+        <span class="inline-block h-2.5 w-2.5 rounded-full bg-forest"></span>
+        Sweetness
+      </span>
+      <span class="inline-flex items-center gap-1.5">
+        <span class="inline-block h-2.5 w-2.5 rounded-full bg-ink"></span>
+        Richness (umami &amp; depth)
+      </span>
+    </div>
+  </div>
+</section>

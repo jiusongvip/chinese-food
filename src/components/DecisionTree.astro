@@ -1,0 +1,41 @@
+---
+import { ArrowRight, GitBranch } from "lucide-astro";
+
+const branches = [
+  { if: "You only have 3 days", then: "Go to Beijing", why: "Peking duck, jianbing and noodles in one compact trip." },
+  { if: "You live for spice", then: "Go to Chengdu or Chongqing", why: "Hot pot and mapo tofu where the heat was born." },
+  { if: "You prefer light, fresh flavors", then: "Go to Guangzhou", why: "Cantonese dim sum and clear, sweet broths." },
+  { if: "You want wheat and street food", then: "Go to Xi'an", why: "Roujiamo and hand-torn lamb paomo." },
+  { if: "You want maximum variety", then: "Base yourself in Shanghai", why: "Soup dumplings plus quick access to eastern flavors." },
+];
+---
+
+<section id="decide" class="border-b border-line/80 bg-surface-alt/55">
+  <div class="section-shell">
+    <div class="reveal max-w-3xl">
+      <p class="section-kicker">Quick decision tree</p>
+      <h2 class="section-title">If this sounds like you, start here.</h2>
+      <p class="section-copy">
+        No time for a deep dive? Match your mood to a city and go.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-4 lg:grid-cols-2">
+      {branches.map((branch) => (
+        <div class="reveal rounded-lg border border-line bg-white p-5">
+          <p class="text-sm font-semibold text-accent">
+            <span class="inline-flex items-center gap-1.5">
+              <GitBranch class="h-4 w-4" stroke-width="1.8" />
+              IF {branch.if}
+            </span>
+          </p>
+          <p class="mt-3 flex items-center gap-2 font-display text-xl font-semibold text-ink">
+            <ArrowRight class="h-5 w-5 shrink-0 text-forest" stroke-width="1.8" />
+            {branch.then}
+          </p>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">{branch.why}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
