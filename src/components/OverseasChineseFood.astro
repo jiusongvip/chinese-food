@@ -1,0 +1,82 @@
+---
+import { Globe2, UtensilsCrossed } from "lucide-astro";
+
+const rows = [
+  {
+    topic: "What the menu means",
+    abroad: "One generalized \"Chinese food\" — most menus look alike from city to city.",
+    china: "Highly regional cuisines: Sichuan, Cantonese, Shandong, Jiangsu and more, each with its own rules.",
+  },
+  {
+    topic: "The famous dishes",
+    abroad: "Sweet & sour chicken, General Tso's, crab rangoon.",
+    china: "Regional specialties instead: West Lake fish in Hangzhou, mapo tofu in Chengdu, char siu in Guangzhou.",
+  },
+  {
+    topic: "Fried rice",
+    abroad: "One familiar takeout staple, the same everywhere.",
+    china: "Dozens of local versions — Yangzhou fried rice, Cantonese egg-fried rice, plus rice noodles and congee.",
+  },
+  {
+    topic: "The cookie in the bill",
+    abroad: "Fortune cookies, served with the check.",
+    china: "Not traditional Chinese food — you will not find them in Chinese restaurants in China.",
+  },
+  {
+    topic: "How the food arrives",
+    abroad: "Takeout boxes, single portions, eaten at home.",
+    china: "Shared table meals ordered fresh — several dishes in the middle, rice for everyone, chopsticks in action.",
+  },
+];
+---
+
+<section id="china-vs-abroad" class="border-b border-line/80 bg-white/45">
+  <div class="section-shell">
+    <div class="reveal max-w-3xl">
+      <p class="section-kicker">China vs. the takeout menu</p>
+      <h2 class="section-title">Chinese food in China vs. Chinese food abroad.</h2>
+      <p class="section-copy">
+        If your only Chinese food so far is takeout, you know a real thing — just a different branch of it.
+        Here is what changes when you eat in China.
+      </p>
+    </div>
+
+    <div class="reveal mt-12 overflow-x-auto rounded-lg border border-line bg-white">
+      <table class="w-full min-w-[720px] border-collapse text-sm">
+        <thead>
+          <tr class="border-b border-line bg-surface-alt/70 text-left">
+            <th class="px-5 py-4 font-display text-base font-semibold text-ink">Same name, different reality</th>
+            <th class="w-[38%] px-4 py-4 font-semibold text-ink-muted">
+              <span class="inline-flex items-center gap-1.5">
+                <Globe2 class="h-4 w-4" stroke-width="1.8" />
+                Abroad
+              </span>
+            </th>
+            <th class="w-[38%] px-4 py-4 font-display font-semibold text-forest">
+              <span class="inline-flex items-center gap-1.5">
+                <UtensilsCrossed class="h-4 w-4" stroke-width="1.8" />
+                In China
+              </span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr class="border-b border-line/70 last:border-0 align-top">
+              <td class="px-5 py-4 font-semibold text-ink">{row.topic}</td>
+              <td class="px-4 py-4 text-ink-muted">{row.abroad}</td>
+              <td class="bg-accent-light/50 px-4 py-4 text-ink-muted">{row.china}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="reveal mt-5 max-w-3xl text-sm leading-relaxed text-ink-muted">
+      None of this is a put-down. Chinese-American cuisine is a distinct food culture that developed outside China,
+      and much of it is delicious on its own terms. Eating in China simply gives travelers a chance to meet the
+      regional traditions behind many of the dishes they already know — usually closer to the source, and often
+      cheaper than the takeout version back home.
+    </p>
+  </div>
+</section>

@@ -1,0 +1,171 @@
+---
+const entries = [
+  {
+    characters: "麻辣",
+    pinyin: "Málà",
+    english: "Numbing and spicy",
+    parts: [
+      { char: "麻", meaning: "numbing" },
+      { char: "辣", meaning: "spicy" },
+    ],
+    explanation:
+      "The two-part heat of Sichuan food: Sichuan pepper numbs your mouth while chili burns it. When you see 麻辣 on a menu, expect both.",
+    example: "麻辣火锅 málà huǒguō — numbing-spicy hot pot",
+  },
+  {
+    characters: "小笼包",
+    pinyin: "Xiǎolóngbāo",
+    english: "Soup dumplings",
+    parts: [
+      { char: "小", meaning: "small" },
+      { char: "笼", meaning: "bamboo steamer" },
+      { char: "包", meaning: "bun" },
+    ],
+    explanation:
+      "Named after the small bamboo steamer they arrive in. The broth inside is jellied stock that melts when steamed — bite a hole, sip, then eat.",
+    example: "一笼小笼包 yì lóng xiǎolóngbāo — one steamer of soup dumplings",
+  },
+  {
+    characters: "火锅",
+    pinyin: "Huǒguō",
+    english: "Hot pot",
+    parts: [
+      { char: "火", meaning: "fire" },
+      { char: "锅", meaning: "pot" },
+    ],
+    explanation:
+      "Literally 'fire pot': a pot of boiling broth in the middle of the table where everyone cooks their own food. The name is the whole experience.",
+    example: "鸳鸯锅 yuānyāng guō — half-spicy, half-mild pot",
+  },
+  {
+    characters: "肉夹馍",
+    pinyin: "Ròujiāmó",
+    english: "Xi'an-style sandwich",
+    parts: [
+      { char: "肉", meaning: "meat" },
+      { char: "夹", meaning: "stuffed in" },
+      { char: "馍", meaning: "flatbread" },
+    ],
+    explanation:
+      "The word order says it all: meat stuffed inside bread. Slow-braised pork packed into a crisp flatbread — Xi'an's answer to the hamburger.",
+    example: "一个肉夹馍 yí gè ròujiāmó — one meat sandwich",
+  },
+  {
+    characters: "羊肉泡馍",
+    pinyin: "Yángròu pàomó",
+    english: "Lamb and bread soup",
+    parts: [
+      { char: "羊肉", meaning: "lamb" },
+      { char: "泡", meaning: "soaked" },
+      { char: "馍", meaning: "bread" },
+    ],
+    explanation:
+      "Bread soaked in lamb broth — you tear the flatbread yourself into tiny pieces, and the kitchen fills it with rich, slow-simmered lamb stock.",
+    example: "一碗羊肉泡馍 yì wǎn yángròu pàomó — one bowl of lamb-bread soup",
+  },
+  {
+    characters: "担担面",
+    pinyin: "Dàndàn miàn",
+    english: "Dan dan noodles",
+    parts: [
+      { char: "担担", meaning: "carrying pole" },
+      { char: "面", meaning: "noodles" },
+    ],
+    explanation:
+      "Named for the bamboo pole (dan dan) that Chengdu street peddlers once used to carry the noodles through the city — a pot on each end.",
+    example: "一碗担担面 yì wǎn dàndàn miàn — one bowl of dan dan noodles",
+  },
+  {
+    characters: "煎饼",
+    pinyin: "Jiānbing",
+    english: "Chinese crepe",
+    parts: [
+      { char: "煎", meaning: "pan-fried" },
+      { char: "饼", meaning: "flat cake" },
+    ],
+    explanation:
+      "The same root as 'pancake': a griddled flat cake. In China it means the mung-bean crepe folded around egg, scallion and a crisp cracker.",
+    example: "一个煎饼 yí gè jiānbing — one crepe, to go",
+  },
+  {
+    characters: "糖葫芦",
+    pinyin: "Tánghúlu",
+    english: "Candied hawthorn skewers",
+    parts: [
+      { char: "糖", meaning: "sugar" },
+      { char: "葫芦", meaning: "gourd" },
+    ],
+    explanation:
+      "Sugar-coated fruit that looks like a string of tiny gourds. The crackling candy shell over tart hawthorn berries is a northern winter classic.",
+    example: "一串糖葫芦 yí chuàn tánghúlu — one skewer of candied hawthorn",
+  },
+  {
+    characters: "云吞面",
+    pinyin: "Yúntūn miàn",
+    english: "Wonton noodles",
+    parts: [
+      { char: "云吞", meaning: "\u201cswallowing clouds\u201d" },
+      { char: "面", meaning: "noodles" },
+    ],
+    explanation:
+      "Wonton literally means 'swallowing clouds' — the pleated dumpling is supposed to look like clouds in the sky. Add 面 (noodles) and you have the Cantonese classic.",
+    example: "一碗云吞面 yì wǎn yúntūn miàn — one bowl of wonton noodles",
+  },
+  {
+    characters: "兰州牛肉面",
+    pinyin: "Lánzhōu niúròu miàn",
+    english: "Lanzhou beef noodles",
+    parts: [
+      { char: "兰州", meaning: "Lanzhou (city)" },
+      { char: "牛肉", meaning: "beef" },
+      { char: "面", meaning: "noodles" },
+    ],
+    explanation:
+      "A city, a meat and a noodle — the name is the recipe. The noodles are hand-pulled to order in eight widths, so the dish is different every single time.",
+    example: "二细 èr xì — medium-fine width, the local favorite",
+  },
+];
+---
+
+<section id="names" class="border-b border-line/80 bg-surface">
+  <div class="section-shell">
+    <div class="reveal max-w-3xl">
+      <p class="section-kicker">What the names mean</p>
+      <h2 class="section-title">Chinese dish names are recipes hiding in plain sight.</h2>
+      <p class="section-copy">
+        Most Chinese dish names describe exactly what you are about to eat — ingredient, cooking method or shape.
+        Learn a few characters and the menu stops being a mystery.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-4 md:grid-cols-2">
+      {entries.map((entry) => (
+        <article class="reveal rounded-lg border border-line bg-white p-6">
+          <div class="flex items-baseline justify-between gap-4">
+            <h3 class="font-display text-3xl font-semibold tracking-tight text-forest">{entry.characters}</h3>
+            <div class="text-right">
+              <p class="font-semibold text-ink">{entry.pinyin}</p>
+              <p class="text-xs uppercase tracking-[0.1em] text-ink-muted">{entry.english}</p>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-y border-line py-3 text-sm">
+            {entry.parts.map((part) => (
+              <span class="text-ink-muted">
+                <span class="font-semibold text-ink">{part.char}</span>
+                <span class="mx-1 text-ink-soft">=</span>
+                {part.meaning}
+              </span>
+            ))}
+          </div>
+
+          <p class="mt-4 text-sm leading-relaxed text-ink-muted">{entry.explanation}</p>
+          <p class="mt-3 rounded-lg bg-surface-alt px-3 py-2 text-sm italic text-forest">
+            <span class="mr-2 font-semibold not-italic">Try saying:</span>
+            {entry.example}
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
