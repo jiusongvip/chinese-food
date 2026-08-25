@@ -48,7 +48,7 @@ const schema = {
         name: "Chinese Food Guide",
       },
       datePublished: "2026-08-18",
-      dateModified: "2026-08-18",
+      dateModified: "2026-08-25",
       mainEntityOfPage: "https://chinese-food.com",
     },
     {
@@ -65,7 +65,7 @@ const schema = {
     {
       "@type": "ItemList",
       name: "Must-try Chinese dishes for travelers",
-      itemListElement: dishes.slice(0, 10).map((dish, index) => ({
+      itemListElement: dishes.map((dish, index) => ({
         "@type": "ListItem",
         position: index + 1,
         name: dish.english,

@@ -10,6 +10,7 @@ export type Dish = {
   diet: ("vegetarian" | "halal" | "gluten-free" | "pork" | "beef" | "seafood")[];
   description: string;
   image: string;
+  imageAlt?: string;
   howToEat: string;
   orderPhrase: string;
   orderPinyin: string;
@@ -264,6 +265,7 @@ export const dishes: Dish[] = [
     diet: ["seafood"],
     description: "A parade of small plates — steamed dumplings, rice rolls, baozi and more — rolled past your table from morning to mid-afternoon. Dim sum literally means 'touch the heart', and the ritual is as important as the food: pick from the cart or the menu, share everything, and finish with tea. Har gow (shrimp dumplings) and siu mai are the classics to start with.",
     image: "/images/dishes/dim-sum.webp",
+    imageAlt: "Siu mai, a dim sum classic",
     howToEat: "Share everything and eat as it arrives. Pour tea for others before yourself, and tap two fingers to say thank you when someone refills your cup.",
     orderPhrase: "来一笼虾饺",
     orderPinyin: "lái yì lóng xiājiǎo",
@@ -305,6 +307,24 @@ export const dishes: Dish[] = [
     orderPinyin: "yì wǎn niúròu miàn, èr xì",
     mistake: "Do not add too much chili at once; taste the broth first.",
     where: "Lanzhou beef noodle chains and stalls nationwide",
+  },
+  {
+    id: "guilin-rice-noodles",
+    name: "桂林米粉",
+    pinyin: "Guìlín mǐfěn",
+    english: "Guilin rice noodles",
+    city: "Guilin",
+    region: "Southern",
+    price: "10-20 RMB",
+    spice: "medium",
+    diet: ["beef"],
+    description: "Silky rice noodles in a dark, savory brine sauce topped with crispy pork, beef slices, pickled beans, peanuts and chili. The soul is the lǔshuǐ brine — every shop guards its own recipe. Eat it dry first, mixing everything into the sauce, then add broth at the end and drink it as soup.",
+    image: "/images/dishes/guilin-rice-noodles.svg",
+    howToEat: "Mix the noodles, toppings and brine thoroughly and eat dry first. Add the broth at the end and drink it as soup.",
+    orderPhrase: "一碗卤菜粉",
+    orderPinyin: "yì wǎn lǔcài fěn",
+    mistake: "Do not pour the broth in at the start; the dry brine mix is the first act.",
+    where: "Morning stalls across Guilin, or the old shops on Zhengyang Road",
   },
 ];
 
@@ -635,6 +655,18 @@ export const faqs: Faq[] = [
   {
     question: "How many days do I need in each food city?",
     answer: "Plan 2-4 days for most cities. Shanghai and Guangzhou suit 2-3 days, Beijing fits 3-4 days, and Chengdu rewards 3-5 days if you want hot pot, street snacks and teahouse time. Xi'an can be done in 2-3 days.",
+  },
+  {
+    question: "What is biang biang noodles?",
+    answer: "Biang biang noodles are extra-wide hand-pulled wheat noodles from Xi'an, tossed with chili oil, garlic and scallions. The name mimics the sound of the dough being slapped on the counter, and the noodle character is famously one of the most complex in Chinese.",
+  },
+  {
+    question: "What should I eat in Hangzhou?",
+    answer: "Hangzhou's signature dishes are West Lake fish in a sweet-sour sauce, dongpo pork (slow-braised pork belly) and longjing shrimp cooked with Longjing tea leaves. Hefang Street and Wushan Night Market are the easiest food crawls, and Longjing Village adds a teahouse day trip.",
+  },
+  {
+    question: "What is Guilin famous for food?",
+    answer: "Guilin rice noodles (guilin mifen) are the city's signature breakfast — silky noodles in a savory brine with crispy pork, pickled beans and chili. Beer fish from the Li River and night-market snacks like stinky tofu fill out the rest.",
   },
   {
     question: "Do I need to tip in China?",

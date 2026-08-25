@@ -65,7 +65,7 @@ const spiceLabel = {
           <div class="relative aspect-[4/3] overflow-hidden bg-surface-alt">
             <img
               src={dish.image}
-              alt={`${dish.english}, ${dish.name}`}
+              alt={dish.imageAlt ?? `${dish.english}, ${dish.name}`}
               class="h-full w-full object-cover transition duration-500 hover:scale-[1.03]"
               width="800"
               height="600"

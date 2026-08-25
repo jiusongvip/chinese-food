@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Guilin rice noodles with brine sauce and toppings">
+  <rect width="800" height="600" fill="#F4E3DD" />
+  <!-- steam -->
+  <path d="M330 130 C 312 100, 348 86, 330 56" stroke="#C6472E" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.6" />
+  <path d="M440 122 C 424 94, 458 80, 440 52" stroke="#C6472E" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.45" />
+  <!-- bowl -->
+  <ellipse cx="400" cy="470" rx="250" ry="90" fill="#0E241F" />
+  <ellipse cx="400" cy="410" rx="250" ry="90" fill="#17352D" />
+  <ellipse cx="400" cy="392" rx="222" ry="78" fill="#FFFFFF" />
+  <!-- brine sauce pool -->
+  <path d="M178 392 A222 78 0 0 1 400 314 L400 392 Z" fill="#8F5B2E" />
+  <path d="M178 392 A222 78 0 0 0 400 470 L400 392 Z" fill="#C98A4B" />
+  <!-- rice noodles -->
+  <path d="M250 362 q 40 -30 80 0 q 40 30 80 0 q 40 -30 80 0" stroke="#F7F0E0" stroke-width="16" fill="none" stroke-linecap="round" />
+  <path d="M240 392 q 44 -26 88 0 q 44 26 88 0 q 44 -26 88 0" stroke="#FFF8EA" stroke-width="14" fill="none" stroke-linecap="round" />
+  <!-- crispy pork slices -->
+  <ellipse cx="320" cy="350" rx="28" ry="15" fill="#B34024" />
+  <ellipse cx="400" cy="342" rx="30" ry="16" fill="#C6472E" />
+  <!-- beef slices -->
+  <ellipse cx="470" cy="354" rx="26" ry="14" fill="#8F2E1D" />
+  <!-- pickled beans & peanuts -->
+  <circle cx="300" cy="380" r="7" fill="#D9A93E" />
+  <circle cx="350" cy="392" r="6" fill="#D9A93E" />
+  <circle cx="430" cy="384" r="7" fill="#C98A4B" />
+  <circle cx="500" cy="376" r="6" fill="#C98A4B" />
+  <!-- scallion -->
+  <circle cx="380" cy="370" r="6" fill="#5B7A52" />
+  <circle cx="520" cy="392" r="5" fill="#5B7A52" />
+  <!-- chili oil -->
+  <ellipse cx="280" cy="352" rx="20" ry="9" fill="#C6472E" opacity="0.9" />
+  <!-- chopsticks -->
+  <rect x="580" y="190" width="12" height="250" rx="6" fill="#17352D" transform="rotate(16 586 315)" />
+  <rect x="620" y="198" width="12" height="250" rx="6" fill="#3D5A50" transform="rotate(16 626 323)" />
+</svg>
