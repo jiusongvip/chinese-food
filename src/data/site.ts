@@ -319,7 +319,7 @@ export const dishes: Dish[] = [
     spice: "medium",
     diet: ["beef"],
     description: "Silky rice noodles in a dark, savory brine sauce topped with crispy pork, beef slices, pickled beans, peanuts and chili. The soul is the lǔshuǐ brine — every shop guards its own recipe. Eat it dry first, mixing everything into the sauce, then add broth at the end and drink it as soup.",
-    image: "/images/dishes/guilin-rice-noodles.svg",
+    image: "/images/dishes/guilin-rice-noodles.webp",
     howToEat: "Mix the noodles, toppings and brine thoroughly and eat dry first. Add the broth at the end and drink it as soup.",
     orderPhrase: "一碗卤菜粉",
     orderPinyin: "yì wǎn lǔcài fěn",
