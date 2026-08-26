@@ -1,15 +1,17 @@
 # Chinese Food Guide
 
-> Chinese Food Guide is a single-page travel resource that tells you what to eat in China, where to eat it, how much it costs, and how to order it — built for travelers planning a trip or already on the ground.
+> Chinese Food Guide is a single-page travel resource that tells you what to eat in China, where to eat it, how much it costs, how to order it, and the story behind each dish — built for travelers planning a trip or already on the ground.
 
 ## What this site covers
 
 - **Eight regional cuisines** (Sichuan, Cantonese, Shandong, Jiangsu, Hunan, Zhejiang, Fujian, Anhui) with flavor profiles, key dishes, and best cities.
-- **Six food cities** (Beijing, Chengdu, Xi'an, Shanghai, Guangzhou, Chongqing) with signature dishes, food streets, budgets, and suggested days.
-- **Twelve must-try dishes** with prices, how to eat them, ordering phrases in Chinese and pinyin, common mistakes, and where to try them.
-- **A food trip planner** that builds a rough city-by-city route by days, cities, heat level, and budget.
+- **Eight food cities** (Beijing, Chengdu, Xi'an, Shanghai, Guangzhou, Chongqing, Hangzhou, Guilin) with signature dishes, food streets, budgets, and suggested days.
+- **Seventeen must-try dishes** with prices, how to eat them, origin stories, ordering phrases in Chinese and pinyin, common mistakes, and where to try them.
+- **Dish-name decoder** that breaks down ten Chinese dish names character by character (e.g. 麻辣 = numbing + spicy), so travelers can read menus and understand what they are ordering.
+- **China vs overseas Chinese food** — an objective comparison table of how Chinese-American takeout differs from food in China, from fried rice to the fortune cookie.
+- **A food trip planner** that builds a rough city-by-city route by days, cities, heat level, and budget, plus four ready-made trip templates (Beijing sprint, spice route, full China tour, Hangzhou lakeside trip).
 - **Eleven ordering phrases** with Chinese characters, pinyin, and text-to-speech.
-- **Seasonal picks, dietary filters** (vegetarian, halal, gluten-free), and street-food safety habits.
+- **A printable cheat sheet, seasonal picks, dietary filters** (vegetarian, halal, gluten-free), and street-food safety habits.
 
 ## Key facts (as of August 2026)
 
