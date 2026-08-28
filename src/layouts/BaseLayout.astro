@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { title, description, image = "/images/hero.webp" } = Astro.props;
-const canonical = "https://chinese-food.com";
+const canonical = "https://www.chinesefoodtrips.com";
 ---
 
 <!doctype html>
@@ -28,12 +28,12 @@ const canonical = "https://chinese-food.com";
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={`https://chinese-food.com${image}`} />
+    <meta property="og:image" content={`https://www.chinesefoodtrips.com${image}`} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={`https://chinese-food.com${image}`} />
+    <meta name="twitter:image" content={`https://www.chinesefoodtrips.com${image}`} />
   </head>
   <body class="bg-surface text-ink">
     <slot />

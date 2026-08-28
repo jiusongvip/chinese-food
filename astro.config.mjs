@@ -3,8 +3,8 @@ import tailwind from "@astrojs/tailwind";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  site: "https://chinese-food.com",
-  trailingSlash: "never",
+  site: "https://www.chinesefoodtrips.com",
+  trailingSlash: "always",
   integrations: [
     tailwind(),
     sitemap({
