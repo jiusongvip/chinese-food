@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout
+  title="Page Not Found — Chinese Food Travel Guide"
+  description="The page you're looking for doesn't exist. Head back to the homepage to explore what to eat in China, dish prices, food streets and trip plans."
+  noindex
+>
+  <Nav />
+  <div class="flex min-h-[100dvh] flex-col items-center justify-center px-6 pb-20 pt-24 text-center">
+    <p class="mb-4 text-7xl font-black tracking-tighter text-accent/20 md:text-9xl">404</p>
+    <h1 class="mb-4 text-3xl font-bold tracking-[-0.03em] text-ink md:text-4xl">
+      This Table Is Empty
+    </h1>
+    <p class="mb-8 max-w-[45ch] text-lg leading-relaxed text-ink-muted">
+      Looks like you wandered into a restaurant that doesn't serve this page. Let's get you back to the good stuff.
+    </p>
+    <a href="/" class="primary-button">
+      &larr; Back to Homepage
+    </a>
+  </div>
+  <Footer />
+</BaseLayout>

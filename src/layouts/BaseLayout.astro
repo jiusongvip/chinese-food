@@ -7,9 +7,10 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  noindex?: boolean;
 }
 
-const { title, description, image = "/images/hero.webp" } = Astro.props;
+const { title, description, image = "/images/hero.webp", noindex = false } = Astro.props;
 const canonical = "https://www.chinesefoodtrips.com";
 ---
 
@@ -20,6 +21,7 @@ const canonical = "https://www.chinesefoodtrips.com";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#17352D" />
