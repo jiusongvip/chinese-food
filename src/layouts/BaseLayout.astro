@@ -9,7 +9,11 @@ interface Props {
 }
 
 const { title, description, image = "/images/hero.webp", noindex = false } = Astro.props;
-const canonical = "https://www.chinesefoodtrips.com";
+const path = Astro.url.pathname;
+const canonical =
+  path === "/"
+    ? "https://www.chinesefoodtrips.com"
+    : `https://www.chinesefoodtrips.com${path.endsWith("/") ? path : `${path}/`}`;
 ---
 
 <!doctype html>

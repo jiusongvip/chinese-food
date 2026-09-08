@@ -9,7 +9,7 @@ const dishOf = (city: string, id: string) =>
 const defaultPlan = [
   {
     city: "Beijing",
-    foodStreets: "Guijie (Ghost Street) · Niujie · Huguosi",
+    foodStreets: "Guijie · Niujie · Huguosi",
     meals: [
       { label: "Breakfast", dish: dishOf("Beijing", "jianbing") },
       { label: "Lunch", dish: dishOf("Beijing", "zhajiangmian") },
@@ -18,19 +18,10 @@ const defaultPlan = [
   },
   {
     city: "Chengdu",
-    foodStreets: "Jinli Street · Kuanzhai Alley · Yulin",
+    foodStreets: "Jinli · Kuanzhai Alley · Yulin",
     meals: [
       { label: "Breakfast", dish: null },
       { label: "Lunch", dish: dishOf("Chengdu", "dandannoodles") },
-      { label: "Dinner", dish: dishOf("Chengdu", "mapo-doufu") },
-    ],
-  },
-  {
-    city: "Chengdu",
-    foodStreets: "Jinli Street · Kuanzhai Alley · Yulin",
-    meals: [
-      { label: "Breakfast", dish: null },
-      { label: "Lunch", dish: dishOf("Chengdu", "mapo-doufu") },
       { label: "Dinner", dish: dishOf("Chengdu", "hotpot") },
     ],
   },
@@ -47,7 +38,7 @@ const defaultPlan = [
           Build a rough food route in 20 seconds.
         </h2>
         <p class="mt-5 max-w-xl text-base leading-relaxed text-white/72 sm:text-lg">
-          Choose your days, cities and limits. We will shape a starting point, not a rigid schedule.
+          Pick days, cities and limits — we shape a starting point.
         </p>
       </div>
 
@@ -157,7 +148,7 @@ const defaultPlan = [
         ))}
       </div>
       <p class="mt-5 text-sm leading-relaxed text-white/60">
-        This is a sample route. Use the form above to build your own — each day stays in one city for a sensible length of time.
+        Sample route. Use the form above to build your own.
       </p>
     </div>
   </div>

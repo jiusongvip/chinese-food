@@ -7,11 +7,15 @@
 - **Eight regional cuisines** (Sichuan, Cantonese, Shandong, Jiangsu, Hunan, Zhejiang, Fujian, Anhui) with flavor profiles, key dishes, and best cities.
 - **Eight food cities** (Beijing, Chengdu, Xi'an, Shanghai, Guangzhou, Chongqing, Hangzhou, Guilin) with signature dishes, food streets, budgets, and suggested days.
 - **Seventeen must-try dishes** with prices, how to eat them, origin stories, ordering phrases in Chinese and pinyin, common mistakes, and where to try them.
-- **Dish-name decoder** that breaks down ten Chinese dish names character by character (e.g. 麻辣 = numbing + spicy), so travelers can read menus and understand what they are ordering.
+- **Dish-name decoder** that breaks down six Chinese dish names character by character (e.g. 肉夹馍 = meat stuffed in bread), so travelers can read menus and understand what they are ordering.
 - **China vs overseas Chinese food** — an objective comparison table of how Chinese-American takeout differs from food in China, from fried rice to the fortune cookie.
 - **A food trip planner** that builds a rough city-by-city route by days, cities, heat level, and budget, plus four ready-made trip templates (Beijing sprint, spice route, full China tour, Hangzhou lakeside trip).
 - **Eleven ordering phrases** with Chinese characters, pinyin, and text-to-speech.
 - **A printable cheat sheet, seasonal picks, dietary filters** (vegetarian, halal, gluten-free), and street-food safety habits.
+
+## Pages
+
+- [About & Contact](https://www.chinesefoodtrips.com/about/): who builds this guide, how picks and prices are sourced, and how to reach hello@chinesefoodtrips.com.
 
 ## Key facts (as of August 2026)
 

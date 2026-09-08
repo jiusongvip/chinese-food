@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "About & Contact — Chinese Food Guide for Travelers";
+const description =
+  "Who builds this Chinese food guide, how we source prices and picks, and how to reach us at hello@chinesefoodtrips.com before or during your trip to China.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      name: "About Chinese Food Guide",
+      url: "https://www.chinesefoodtrips.com/about/",
+      description,
+    },
+    {
+      "@type": "Organization",
+      name: "Chinese Food Guide",
+      url: "https://www.chinesefoodtrips.com",
+      email: "hello@chinesefoodtrips.com",
+      sameAs: [
+        "https://en.wikipedia.org/wiki/Chinese_regional_cuisine",
+        "https://en.unesco.org/creative-cities/chengdu",
+        "https://www.wikidata.org/wiki/Q215147",
+        "https://github.com/jiusongvip/chinese-food",
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <main class="mx-auto max-w-3xl px-4 pb-20 pt-28 sm:px-6 lg:pt-36">
+    <p class="section-kicker">About</p>
+    <h1 class="text-4xl leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl">A food guide built for travelers, not another listicle.</h1>
+    <p class="mt-6 text-base leading-relaxed text-ink-muted">
+      Chinese Food Guide is a single-page travel resource for eating across China. Our first trip to Chengdu, we
+      pointed at a menu for ten minutes and ended up with a bowl we could not name. This site is built for that
+      exact moment — so you know what you are ordering, what it costs, and how to ask for it.
+    </p>
+    <p class="mt-4 text-base leading-relaxed text-ink-muted">
+      Every recommendation is tied to a real city, region and price range. Prices are checked against current menus
+      and refreshed each season. We accept no sponsored listings, and picks stay independent.
+    </p>
+
+    <h2 class="mt-12 text-2xl font-semibold tracking-[-0.02em] text-ink">How we source our picks</h2>
+    <ul class="mt-4 grid gap-2 text-sm leading-relaxed text-ink-muted">
+      <li>· Firsthand travel notes from each featured city</li>
+      <li>· Cross-checked against public sources such as the UNESCO Creative Cities Network and Wikipedia's regional cuisine references</li>
+      <li>· Seasonal picks updated with the calendar, prices re-checked in August 2026</li>
+    </ul>
+
+    <h2 class="mt-12 text-2xl font-semibold tracking-[-0.02em] text-ink">Contact</h2>
+    <p class="mt-4 text-base leading-relaxed text-ink-muted">
+      Questions, corrections or partnership requests — email
+      <a href="mailto:hello@chinesefoodtrips.com" class="font-semibold text-forest underline decoration-forest/30 underline-offset-2 transition hover:text-accent">hello@chinesefoodtrips.com</a>
+      and we usually reply within two working days.
+    </p>
+    <p class="mt-8">
+      <a href="/" class="primary-button">Back to the guide</a>
+    </p>
+  </main>
+</BaseLayout>
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
