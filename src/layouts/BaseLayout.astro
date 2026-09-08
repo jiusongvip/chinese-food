@@ -42,7 +42,14 @@ const canonical =
         s.async = true;
         document.head.appendChild(s);
       }
-      window.addEventListener('load', function(){ setTimeout(loadGtag, 3000); });
+      window.addEventListener('load', function(){
+        var kick = function(){ setTimeout(loadGtag, 0); };
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(kick, { timeout: 6000 });
+        } else {
+          setTimeout(kick, 5000);
+        }
+      });
     </script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Chinese Food Guide" />

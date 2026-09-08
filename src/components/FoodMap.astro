@@ -34,6 +34,13 @@ import { MapPinned } from "lucide-astro";
     const L = (await import("leaflet")).default;
 
     if (!document.querySelector('link[data-leaflet-css]')) {
+      ["a", "b", "c"].forEach((sub) => {
+        const pre = document.createElement("link");
+        pre.rel = "preconnect";
+        pre.href = `https://${sub}.tile.openstreetmap.org`;
+        pre.setAttribute("data-leaflet-css", "");
+        document.head.appendChild(pre);
+      });
       const link = document.createElement("link");
       link.rel = "stylesheet";
       link.href = "/leaflet.css";
