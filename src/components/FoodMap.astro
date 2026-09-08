@@ -32,7 +32,14 @@ import { MapPinned } from "lucide-astro";
     container.dataset.mapInit = "1";
 
     const L = (await import("leaflet")).default;
-    await import("leaflet/dist/leaflet.css");
+
+    if (!document.querySelector('link[data-leaflet-css]')) {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = "/leaflet.css";
+      link.setAttribute("data-leaflet-css", "");
+      document.head.appendChild(link);
+    }
 
     const map = L.map(container, {
       center: [34.5, 104.8],
