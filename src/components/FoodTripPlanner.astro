@@ -37,7 +37,7 @@ const defaultPlan = [
         <h2 class="mt-4 max-w-2xl text-3xl leading-[1.08] tracking-[-0.03em] text-white sm:text-4xl lg:text-5xl">
           Build a rough food route in 20 seconds.
         </h2>
-        <p class="mt-5 max-w-xl text-base leading-relaxed text-white/72 sm:text-lg">
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
           Pick days, cities and limits — we shape a starting point.
         </p>
       </div>
@@ -48,7 +48,7 @@ const defaultPlan = [
             <legend class="flex items-center gap-2 text-sm font-semibold text-white/85">
               <MapPinned class="h-4 w-4" stroke-width="1.8" />
               Cities
-              <span class="font-normal text-white/50">(pick one or more)</span>
+              <span class="font-normal text-white/70">(pick one or more)</span>
             </legend>
             <div class="flex flex-wrap gap-2">
               {cities.map((city) => (
@@ -112,7 +112,7 @@ const defaultPlan = [
         <div>
           <p class="text-sm font-semibold uppercase tracking-[0.16em] text-accent-light">Example starting route</p>
           <h3 class="mt-2 font-display text-2xl font-semibold text-white">Beijing → Chengdu</h3>
-          <p class="mt-2 text-sm text-white/65">3 days / 180-280 RMB food budget / any heat</p>
+          <p class="mt-2 text-sm text-white/75">3 days / 180-280 RMB food budget / any heat</p>
         </div>
       </div>
       <div class="mt-6 grid gap-3 md:grid-cols-2">
@@ -127,18 +127,18 @@ const defaultPlan = [
                 meal.dish ? (
                   <div class="flex items-center justify-between gap-3 text-sm">
                     <div>
-                      <p class="text-white/60">{meal.label}</p>
-                      <p class="font-semibold text-white">{meal.dish.english} <span class="text-white/50">/ {meal.dish.name}</span></p>
-                      <p class="text-xs text-white/40">Local to {meal.dish.city}</p>
+                      <p class="text-white/75">{meal.label}</p>
+                      <p class="font-semibold text-white">{meal.dish.english} <span class="text-white/70">/ {meal.dish.name}</span></p>
+                      <p class="text-xs text-white/75">Local to {meal.dish.city}</p>
                     </div>
-                    <span class="text-white/60">{meal.dish.price}</span>
+                    <span class="text-white/75">{meal.dish.price}</span>
                   </div>
                 ) : (
                   <div class="flex items-center justify-between gap-3 text-sm">
                     <div>
-                      <p class="text-white/60">{meal.label}</p>
+                      <p class="text-white/75">{meal.label}</p>
                       <p class="font-semibold text-white/80">Explore freely</p>
-                      <p class="text-xs text-white/40">Try {day.foodStreets}</p>
+                      <p class="text-xs text-white/75">Try {day.foodStreets}</p>
                     </div>
                   </div>
                 ),
@@ -147,7 +147,7 @@ const defaultPlan = [
           </div>
         ))}
       </div>
-      <p class="mt-5 text-sm leading-relaxed text-white/60">
+      <p class="mt-5 text-sm leading-relaxed text-white/75">
         Sample route. Use the form above to build your own.
       </p>
     </div>
@@ -234,20 +234,20 @@ const defaultPlan = [
               return `
                   <div class="flex items-center justify-between gap-3 text-sm">
                     <div>
-                      <p class="text-white/60">${labels[mealIndex]}</p>
-                      <p class="font-semibold text-white">${dish.english} <span class="text-white/50">/ ${dish.name}</span></p>
-                      <p class="text-xs text-white/40">Local to ${dish.city}</p>
+                      <p class="text-white/75">${labels[mealIndex]}</p>
+                      <p class="font-semibold text-white">${dish.english} <span class="text-white/70">/ ${dish.name}</span></p>
+                      <p class="text-xs text-white/75">Local to ${dish.city}</p>
                     </div>
-                    <span class="text-white/60">${dish.price}</span>
+                    <span class="text-white/75">${dish.price}</span>
                   </div>
                 `;
             }
             return `
                   <div class="flex items-center justify-between gap-3 text-sm">
                     <div>
-                      <p class="text-white/60">${labels[mealIndex]}</p>
+                      <p class="text-white/75">${labels[mealIndex]}</p>
                       <p class="font-semibold text-white/80">Explore freely</p>
-                      <p class="text-xs text-white/40">Try ${day.foodStreets}</p>
+                      <p class="text-xs text-white/75">Try ${day.foodStreets}</p>
                     </div>
                   </div>
                 `;
@@ -272,11 +272,11 @@ const defaultPlan = [
           <div>
             <p class="text-sm font-semibold uppercase tracking-[0.16em] text-accent-light">Your starting route</p>
             <h3 class="mt-2 font-display text-2xl font-semibold text-white">${heading}</h3>
-            <p class="mt-2 text-sm text-white/65">${days} days / ${budget} food budget / ${spice === "any" ? "any heat" : spice + " heat"}</p>
+            <p class="mt-2 text-sm text-white/75">${days} days / ${budget} food budget / ${spice === "any" ? "any heat" : spice + " heat"}</p>
           </div>
         </div>
         <div class="mt-6 grid gap-3 md:grid-cols-2">${daysHtml}</div>
-        <p class="mt-5 text-sm leading-relaxed text-white/60">
+        <p class="mt-5 text-sm leading-relaxed text-white/75">
           Each day stays in one city for a sensible length of time. "Local to" marks where a dish is most authentic; where a city has fewer dishes than meals, we suggest exploring its food streets instead.
         </p>
       `;

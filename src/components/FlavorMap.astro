@@ -39,21 +39,21 @@ const flavorRows = [
                 <p class="text-xs text-ink-muted">{row.char}</p>
               </td>
               <td class="px-4 py-4">
-                <div class="flex items-center gap-1" aria-label={`Spice ${row.spice} of 5`}>
+                <div role="img" aria-label={`Spice ${row.spice} of 5`} class="flex items-center gap-1">
                   {Array.from({ length: 5 }, (_, i) => (
                     <span class={`inline-block h-2.5 w-2.5 rounded-full ${i < row.spice ? "bg-accent" : "border border-line"}`}></span>
                   ))}
                 </div>
               </td>
               <td class="px-4 py-4">
-                <div class="flex items-center gap-1" aria-label={`Sweetness ${row.sweet} of 5`}>
+                <div role="img" aria-label={`Sweetness ${row.sweet} of 5`} class="flex items-center gap-1">
                   {Array.from({ length: 5 }, (_, i) => (
                     <span class={`inline-block h-2.5 w-2.5 rounded-full ${i < row.sweet ? "bg-forest" : "border border-line"}`}></span>
                   ))}
                 </div>
               </td>
               <td class="px-4 py-4">
-                <div class="flex items-center gap-1" aria-label={`Richness ${row.rich} of 5`}>
+                <div role="img" aria-label={`Richness ${row.rich} of 5`} class="flex items-center gap-1">
                   {Array.from({ length: 5 }, (_, i) => (
                     <span class={`inline-block h-2.5 w-2.5 rounded-full ${i < row.rich ? "bg-ink" : "border border-line"}`}></span>
                   ))}
