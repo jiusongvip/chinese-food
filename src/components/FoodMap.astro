@@ -1,5 +1,4 @@
 ---
-import "leaflet/dist/leaflet.css";
 import { MapPinned } from "lucide-astro";
 ---
 
@@ -26,11 +25,15 @@ import { MapPinned } from "lucide-astro";
 </section>
 
 <script>
-  import L from "leaflet";
-
   const container = document.querySelector("#food-map");
 
-  if (container) {
+  const initMap = async () => {
+    if (!container || container.dataset.mapInit === "1") return;
+    container.dataset.mapInit = "1";
+
+    const L = (await import("leaflet")).default;
+    await import("leaflet/dist/leaflet.css");
+
     const map = L.map(container, {
       center: [34.5, 104.8],
       zoom: 4,
@@ -76,5 +79,24 @@ import { MapPinned } from "lucide-astro";
       map.setView(m.getLatLng(), Math.max(map.getZoom(), 6), { animate: true });
       m.openPopup();
     };
+  };
+
+  if (container) {
+    if ("IntersectionObserver" in window) {
+      const mapObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              mapObserver.disconnect();
+              initMap();
+            }
+          });
+        },
+        { rootMargin: "200px" },
+      );
+      mapObserver.observe(container);
+    } else {
+      initMap();
+    }
   }
 </script>

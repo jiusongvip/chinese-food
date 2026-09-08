@@ -1,6 +1,4 @@
 ---
-import "@fontsource-variable/outfit";
-import "@fontsource-variable/source-sans-3";
 import "../styles/global.css";
 
 interface Props {
@@ -25,14 +23,22 @@ const canonical = "https://www.chinesefoodtrips.com";
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#17352D" />
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-S9ELGH5DTV"></script>
+    <link rel="preload" as="image" href="/images/hero.webp" fetchpriority="high" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/outfit-latin-wght-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-3-latin-wght-normal.woff2" crossorigin />
+    <!-- Google tag (gtag.js): deferred until after LCP to avoid competing with hero load -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
+      window.gtag = function(){dataLayer.push(arguments);};
       gtag('js', new Date());
-
       gtag('config', 'G-S9ELGH5DTV');
+      function loadGtag(){
+        var s = document.createElement('script');
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-S9ELGH5DTV';
+        s.async = true;
+        document.head.appendChild(s);
+      }
+      window.addEventListener('load', function(){ setTimeout(loadGtag, 3000); });
     </script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Chinese Food Guide" />
